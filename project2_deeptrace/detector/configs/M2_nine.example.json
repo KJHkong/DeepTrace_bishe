@@ -1,0 +1,33 @@
+{
+  "dataset_manifest": "/mnt/data/DRSF/outputs/targets/dataset_manifest.jsonl",
+  "feature_manifest": "/mnt/data/DRSF/outputs/clip/feature_manifest.jsonl",
+  "variant": "sat_pooled",
+  "loss": "huber",
+  "channels": [
+    "rgb",
+    "ssim",
+    "df2",
+    "H1",
+    "H3",
+    "dct",
+    "wavelet_sub2",
+    "ssim_boundary",
+    "dct_face"
+  ],
+  "channel_weights": [
+    0.1111111111111111,
+    0.1111111111111111,
+    0.1111111111111111,
+    0.1111111111111111,
+    0.1111111111111111,
+    0.1111111111111111,
+    0.1111111111111111,
+    0.1111111111111111,
+    0.1111111111111111
+  ],
+  "seed": 1202,
+  "epochs": 20,
+  "batch_size": 16,
+  "learning_rate": 0.0001,
+  "device": "cuda:0"
+}

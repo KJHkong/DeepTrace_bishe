@@ -1,0 +1,154 @@
+{
+  "version": "portable_five_actions_v1",
+  "source_bank_SHA": [
+    "8720df8ec786bf440c49b02728ebd9eb085bf2ad8970c90410b029dc667f6c4f",
+    "da5196adfed5fa14cca527d6e17764daaf44324ce30757b358850b04748cd263"
+  ],
+  "entries": [
+    {
+      "prompt_id": "mouth_closed_to_open_l1_day9",
+      "action": "mouth_closed_to_open",
+      "intensity_level": "L1",
+      "prompt_text": "Open the mouth with mild intensity. Preserve identity, face shape, skin tone, hair, clothing, background and illumination as far as the model allows.",
+      "native_text_conditioning": false,
+      "control_spec": {
+        "lip_ratio": 0.2,
+        "eye_ratio": null,
+        "target_yaw_degrees": null
+      },
+      "required_source_state": "mouth_closed",
+      "target_state": "mouth_open",
+      "source_state_basis": "user-labelled source plus recorded local visual precheck; never 1-NISP-mouth"
+    },
+    {
+      "prompt_id": "mouth_closed_to_open_l2_day9",
+      "action": "mouth_closed_to_open",
+      "intensity_level": "L2",
+      "prompt_text": "Open the mouth with moderate intensity. Preserve identity, face shape, skin tone, hair, clothing, background and illumination as far as the model allows.",
+      "native_text_conditioning": false,
+      "control_spec": {
+        "lip_ratio": 0.35,
+        "eye_ratio": null,
+        "target_yaw_degrees": null
+      },
+      "required_source_state": "mouth_closed",
+      "target_state": "mouth_open",
+      "source_state_basis": "user-labelled source plus recorded local visual precheck; never 1-NISP-mouth"
+    },
+    {
+      "prompt_id": "mouth_closed_to_open_l3_day9",
+      "action": "mouth_closed_to_open",
+      "intensity_level": "L3",
+      "prompt_text": "Open the mouth with strong intensity. Preserve identity, face shape, skin tone, hair, clothing, background and illumination as far as the model allows.",
+      "native_text_conditioning": false,
+      "control_spec": {
+        "lip_ratio": 0.5,
+        "eye_ratio": null,
+        "target_yaw_degrees": null
+      },
+      "required_source_state": "mouth_closed",
+      "target_state": "mouth_open",
+      "source_state_basis": "user-labelled source plus recorded local visual precheck; never 1-NISP-mouth"
+    },
+    {
+      "prompt_id": "frontal_to_left_l1_day9",
+      "action": "frontal_to_left",
+      "intensity_level": "L1",
+      "prompt_text": "Turn the face toward the left side of the image with mild intensity. Preserve identity, face shape, skin tone, hair, clothing, background and illumination as far as the model allows.",
+      "native_text_conditioning": false,
+      "control_spec": {
+        "lip_ratio": null,
+        "eye_ratio": null,
+        "target_yaw_degrees": 25.0
+      }
+    },
+    {
+      "prompt_id": "frontal_to_left_l2_day9",
+      "action": "frontal_to_left",
+      "intensity_level": "L2",
+      "prompt_text": "Turn the face toward the left side of the image with moderate intensity. Preserve identity, face shape, skin tone, hair, clothing, background and illumination as far as the model allows.",
+      "native_text_conditioning": false,
+      "control_spec": {
+        "lip_ratio": null,
+        "eye_ratio": null,
+        "target_yaw_degrees": 35.0
+      }
+    },
+    {
+      "prompt_id": "frontal_to_left_l3_day9",
+      "action": "frontal_to_left",
+      "intensity_level": "L3",
+      "prompt_text": "Turn the face toward the left side of the image with strong intensity. Preserve identity, face shape, skin tone, hair, clothing, background and illumination as far as the model allows.",
+      "native_text_conditioning": false,
+      "control_spec": {
+        "lip_ratio": null,
+        "eye_ratio": null,
+        "target_yaw_degrees": 45.0
+      }
+    },
+    {
+      "prompt_id": "frontal_to_right_l1_day9",
+      "action": "frontal_to_right",
+      "intensity_level": "L1",
+      "prompt_text": "Turn the face toward the right side of the image with mild intensity. Preserve identity, face shape, skin tone, hair, clothing, background and illumination as far as the model allows.",
+      "native_text_conditioning": false,
+      "control_spec": {
+        "lip_ratio": null,
+        "eye_ratio": null,
+        "target_yaw_degrees": -25.0
+      }
+    },
+    {
+      "prompt_id": "frontal_to_right_l2_day9",
+      "action": "frontal_to_right",
+      "intensity_level": "L2",
+      "prompt_text": "Turn the face toward the right side of the image with moderate intensity. Preserve identity, face shape, skin tone, hair, clothing, background and illumination as far as the model allows.",
+      "native_text_conditioning": false,
+      "control_spec": {
+        "lip_ratio": null,
+        "eye_ratio": null,
+        "target_yaw_degrees": -35.0
+      }
+    },
+    {
+      "prompt_id": "frontal_to_right_l3_day9",
+      "action": "frontal_to_right",
+      "intensity_level": "L3",
+      "prompt_text": "Turn the face toward the right side of the image with strong intensity. Preserve identity, face shape, skin tone, hair, clothing, background and illumination as far as the model allows.",
+      "native_text_conditioning": false,
+      "control_spec": {
+        "lip_ratio": null,
+        "eye_ratio": null,
+        "target_yaw_degrees": -45.0
+      }
+    },
+    {
+      "prompt_id": "eyes_open_to_closed_canonical_day9",
+      "action": "eyes_open_to_closed",
+      "intensity_level": "canonical",
+      "prompt_text": "Close both eyes naturally and completely. Preserve identity, face shape, skin tone, hair, clothing, background and illumination as far as the model allows.",
+      "native_text_conditioning": false,
+      "control_spec": {
+        "lip_ratio": null,
+        "eye_ratio": 0.0,
+        "target_yaw_degrees": null
+      }
+    },
+    {
+      "prompt_id": "mouth_open_to_closed_canonical_day9_mouth_v1",
+      "action": "mouth_open_to_closed",
+      "intensity_level": "canonical",
+      "prompt_text": "Close the mouth naturally and gently until the lips meet. Preserve identity, face shape, skin tone, head pose, eyes, hair, clothing, background and illumination as far as the model allows. Do not introduce unrelated expression changes.",
+      "native_text_conditioning": false,
+      "control_spec": {
+        "lip_ratio": 0.0,
+        "eye_ratio": null,
+        "target_yaw_degrees": null
+      },
+      "required_source_state": "mouth_open",
+      "target_state": "mouth_closed",
+      "source_state_basis": "user-labelled source plus recorded local visual precheck; NISP class scores are auxiliary only"
+    }
+  ],
+  "text_role": "Metadata only; numeric controls are model inputs"
+}

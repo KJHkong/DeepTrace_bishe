@@ -1,0 +1,4 @@
+# Scheduler/modifiers only. Native generator frameworks use separate environments.
+numpy==1.26.4
+Pillow==10.4.0
+pydantic==2.10.4

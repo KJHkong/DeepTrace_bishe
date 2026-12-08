@@ -1,0 +1,12 @@
+# Proposed Python3.12 CPU/data stack, not an AutoDL-validated lockfile.
+# PyTorch2.8.0/torchvision0.23.0 CUDA12.8 installed separately by setup script.
+numpy==1.26.4
+scipy==1.13.1
+Pillow==10.4.0
+opencv-python-headless==4.10.0.84
+PyWavelets==1.8.0
+scikit-image==0.24.0
+huggingface_hub>=0.34,<2
+scikit-learn==1.5.2
+pydantic==2.10.4
+transformers==4.53.3

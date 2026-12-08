@@ -1,0 +1,45 @@
+{
+  "seed": 2026102910,
+  "require_face": true,
+  "face_backend": "dlib_hog",
+  "min_edge": 32,
+  "workers": {
+    "inswapper": {
+      "python": "/mnt/data/DRSF/envs/inswapper/bin/python",
+      "device": "cpu",
+      "repo": "/mnt/data/DRSF/external/insightface",
+      "checkpoint": "/mnt/data/DRSF/weights/inswapper",
+      "dependencies": {
+        "liveportrait_repo": "/mnt/data/DRSF/external/LivePortrait"
+      },
+      "weight_manifest": "/mnt/data/DRSF/weights/inswapper_manifest.json"
+    },
+    "simswap": {
+      "python": "/mnt/data/DRSF/envs/simswap/bin/python",
+      "device": "0",
+      "repo": "/mnt/data/DRSF/external/SimSwap",
+      "checkpoint": "/mnt/data/DRSF/weights/simswap",
+      "weight_manifest": "/mnt/data/DRSF/weights/simswap_manifest.json"
+    },
+    "blendface": {
+      "python": "/mnt/data/DRSF/envs/blendface/bin/python",
+      "device": "0",
+      "repo": "/mnt/data/DRSF/external/BlendFace",
+      "checkpoint": "/mnt/data/DRSF/weights/blendface",
+      "dependencies": {
+        "liveportrait_repo": "/mnt/data/DRSF/external/LivePortrait",
+        "insightface_root": "/mnt/data/DRSF/weights/inswapper/face",
+        "dlib68": "/mnt/data/DRSF/weights/dlib68/shape_predictor_68_face_landmarks.dat",
+        "alignment_file": "/mnt/data/DRSF/external/ffhq_alignment.py"
+      },
+      "weight_manifest": "/mnt/data/DRSF/weights/blendface_manifest.json"
+    },
+    "liveportrait_static": {
+      "python": "/mnt/data/DRSF/envs/liveportrait/bin/python",
+      "device": "0",
+      "repo": "/mnt/data/DRSF/external/LivePortrait",
+      "checkpoint": "/mnt/data/DRSF/weights/liveportrait",
+      "weight_manifest": "/mnt/data/DRSF/weights/liveportrait_static_manifest.json"
+    }
+  }
+}

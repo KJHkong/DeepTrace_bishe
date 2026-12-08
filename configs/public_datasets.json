@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "data_downloaded_here": false,
+  "datasets": [
+    {
+      "id": "ffhq",
+      "official": "https://github.com/NVlabs/ffhq-dataset",
+      "purpose": "Public real source/target material for controlled synthetic attacks",
+      "access": "Official downloader; preserve per-image author/license metadata",
+      "license": "Dataset/tooling CC-BY-NC-SA-4.0; image-level mixed licenses",
+      "directory": "/mnt/data/DRSF/datasets/ffhq",
+      "layout": "images1024x1024/ plus ffhq-dataset-v2.json",
+      "split": "Create identity/source-connected train/val/test before generating attacks",
+      "command": "python download_ffhq.py --json --images",
+      "status": "OFFICIAL_README_LICENSE_VERIFIED"
+    },
+    {
+      "id": "ffpp",
+      "official": "https://github.com/ondyari/FaceForensics",
+      "purpose": "Main public classification training and paired localization/reference study",
+      "access": "Personal request form and author-issued downloader; old company approval is not presumed portable",
+      "license": "FaceForensics Terms of Use; code MIT",
+      "directory": "/mnt/data/DRSF/datasets/ffpp",
+      "layout": "original_sequences/youtube + manipulated_sequences/{Deepfakes,Face2Face,FaceSwap,NeuralTextures}; compression version and official splits pinned",
+      "split": "Use official video splits then exclude connected identities/source-target families where known",
+      "command": "Use the personal author-issued script according to dataset/README.md; no fabricated direct link",
+      "status": "OFFICIAL_ACCESS_VERIFIED_NOT_DOWNLOADED"
+    },
+    {
+      "id": "mmtt",
+      "official": "https://huggingface.co/datasets/LianJC/MMTT-Dataset",
+      "purpose": "Public mask and multimodal annotation reference",
+      "access": "Public HF metadata; six split tar volumes plus JSON archive; not directly a valid streaming WebDataset",
+      "license": "HF card MIT; underlying image/source licenses and author provenance require separate confirmation",
+      "directory": "/mnt/data/DRSF/datasets/mmtt",
+      "layout": "dataset.tar.gz.part00..05 + dataset_json.tar.gz; preserve eval-mutilabel.json literal names",
+      "split": "Trace image SHA and upstream source families against FF++ before admitting train/test",
+      "command": "hf download LianJC/MMTT-Dataset --repo-type dataset --revision 5cd876de694c3cb196545f1fe5d2ac3a82a85a05 --local-dir /mnt/data/DRSF/datasets/mmtt/raw",
+      "status": "HF_REVISION_FILES_AND_CARD_VERIFIED"
+    },
+    {
+      "id": "fftg_vlffd",
+      "official": "https://github.com/skJack/VLFFD",
+      "purpose": "FF++-associated spatial/forensic text annotations",
+      "access": "Repository data/*.json and scripts; source FF++ access still needed",
+      "license": "No root LICENSE found in checked names; redistribution permission unresolved",
+      "directory": "/mnt/data/DRSF/datasets/vlffd",
+      "layout": "FFTG_{Deepfakes,Face2Face,FaceSwap,NeuralTextures}.json",
+      "split": "Inherited FF++ source groups; do not treat text generated from an image as independent mask GT",
+      "command": "Inspect upstream terms before downloading/reusing; no auto-vendoring",
+      "status": "OFFICIAL_CONTENT_VERIFIED_LICENSE_PENDING"
+    },
+    {
+      "id": "celebdf_v2",
+      "official": "https://github.com/yuezunli/celeb-deepfakeforensics",
+      "purpose": "Independent cross-dataset video test",
+      "access": "Personal author request form",
+      "license": "Author terms of use; no blanket redistribution assumption",
+      "directory": "/mnt/data/DRSF/datasets/celebdf_v2",
+      "layout": "Celeb-real/ YouTube-real/ Celeb-synthesis/ List_of_testing_videos.txt",
+      "split": "Hold official test videos and known identities out of train/tuning",
+      "command": "Download the author-issued archive after approval",
+      "status": "OFFICIAL_ACCESS_AND_LAYOUT_VERIFIED"
+    },
+    {
+      "id": "dfdc",
+      "official": "https://www.kaggle.com/c/deepfake-detection-challenge/data",
+      "purpose": "Independent cross-dataset video test",
+      "access": "Kaggle account; accept competition/data rules before personal download",
+      "license": "Kaggle competition/data terms, not inferred from metadata or cached data",
+      "directory": "/mnt/data/DRSF/datasets/dfdc",
+      "layout": "Competition parts and metadata.json; preserve original video relations",
+      "split": "Pre-register video/actor/source separation; do not tune on final holdout",
+      "command": "After access: kaggle competitions download -c deepfake-detection-challenge -p /mnt/data/DRSF/datasets/dfdc/raw",
+      "status": "OFFICIAL_PAGE_FOUND_RULES_AND_ARCHIVE_ACCESS_NOT_VERIFIED"
+    },
+    {
+      "id": "df40",
+      "official": "https://github.com/YZY-stack/DF40",
+      "purpose": "Unseen-generator method holdouts",
+      "access": "Official public repository/model-release links need rechecking",
+      "license": "CURRENT_LICENSE_NOT_VERIFIED",
+      "directory": "/mnt/data/DRSF/datasets/df40",
+      "layout": "Pin method list, image/video unit and upstream real families after obtaining official metadata",
+      "split": "Hold complete generators out before training and tuning",
+      "command": "N/A until current official download/terms are verified",
+      "status": "CURRENT_OFFICIAL_RETRIEVAL_UNRESOLVED"
+    }
+  ]
+}

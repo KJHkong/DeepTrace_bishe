@@ -1,0 +1,454 @@
+{
+  "date": "2026-12-08",
+  "scope": "Selected authorized source relative identities; new thin portable orchestration listed separately",
+  "records": [
+    {
+      "component": "Agentic_Spatial_Supervision_dataset",
+      "source_relative": "src/paired_mask_generator/core.py",
+      "source_sha256": "c354606081ce6478dc74250b2a54f02a9298c428aeaf58bcdc2f253383afc724",
+      "target_relative": "project2_deeptrace/bass/src/bass/algorithms/rgb.py",
+      "target_sha256": "6d123f65b81e7efd2415505c23d3b42ed0076eacc525696fbb6dbd918ba356c7",
+      "symbols": [
+        "paired_difference"
+      ],
+      "numeric_AST_identity": true,
+      "change": "Import/module boundary only; selected function/class bodies retained verbatim"
+    },
+    {
+      "component": "Agentic_Spatial_Supervision_dataset",
+      "source_relative": "src/bass_eval/methods.py",
+      "source_sha256": "91f2be11277de8a319dbce6bafed10d614572c2dc6a92e32c7af11c7575947b9",
+      "target_relative": "project2_deeptrace/bass/src/bass/algorithms/ssim.py",
+      "target_sha256": "aa310ef44b25d04e645865ccc8ecba62ca7a48750e77af0dd749213390126db2",
+      "symbols": [
+        "DEFAULT_SSIM",
+        "ssim_difference"
+      ],
+      "numeric_AST_identity": true,
+      "change": "Import/module boundary only; selected function/class bodies retained verbatim"
+    },
+    {
+      "component": "Agentic_Spatial_Supervision_dataset",
+      "source_relative": "src/bass_v2/algorithms.py",
+      "source_sha256": "8ceef8d3a080428a8693f95ab8518cfc07734a01f7a791b51ba31e9d68682bf3",
+      "target_relative": "project2_deeptrace/bass/src/bass/algorithms/contracts.py",
+      "target_sha256": "1f054eb4e9ec12bb0ecd5512e53a33877413bacea1d3d712d5e0b90a252402f2",
+      "symbols": [
+        "check_pair"
+      ],
+      "numeric_AST_identity": true,
+      "change": "Import/module boundary only; selected function/class bodies retained verbatim"
+    },
+    {
+      "component": "Agentic_Spatial_Supervision_dataset",
+      "source_relative": "src/bass_v3/algorithms.py",
+      "source_sha256": "02bd35976eaed3fa4b7e7f093f2b3b2983f0e15c2f88b57808cbd8d218c94109",
+      "target_relative": "project2_deeptrace/bass/src/bass/algorithms/dct.py",
+      "target_sha256": "46ac0bbde15663f4c397d848c221939499a4f33cfcd28c02f1ee8f4033a9be24",
+      "symbols": [
+        "band_masks",
+        "dct_difference"
+      ],
+      "numeric_AST_identity": true,
+      "change": "Import/module boundary only; selected function/class bodies retained verbatim"
+    },
+    {
+      "component": "Agentic_Spatial_Supervision_dataset",
+      "source_relative": "src/bass_v4/wavelets.py",
+      "source_sha256": "000952fac116aad254461792de15a2c12511c5e8cd0fbc8c8fc82091f65f1ed3",
+      "target_relative": "project2_deeptrace/bass/src/bass/algorithms/wavelet.py",
+      "target_sha256": "fd774c35cec6e903c977565f965d5fefa37662e8d1397bb7932a3e54819e7c50",
+      "symbols": [
+        "unit",
+        "inputs",
+        "subband_difference"
+      ],
+      "numeric_AST_identity": true,
+      "change": "Import/module boundary only; selected function/class bodies retained verbatim"
+    },
+    {
+      "component": "Agentic_Spatial_Supervision_dataset",
+      "source_relative": "src/bass_handoff/normalization.py",
+      "source_sha256": "398918fadb6306e4e4d421b69b05903a687ccbc937d439e34b27c66a87c8ab56",
+      "target_relative": "project2_deeptrace/bass/src/bass/normalization.py",
+      "target_sha256": "fc700a12f946aa951e5ef0474dee5231a85159016c881fc9b72c76a266089ea4",
+      "symbols": [
+        "EPS",
+        "unit",
+        "normalize",
+        "fit_positive_scales"
+      ],
+      "numeric_AST_identity": true,
+      "change": "Import/module boundary only; selected function/class bodies retained verbatim"
+    },
+    {
+      "component": "Agentic_Spatial_Supervision_dataset",
+      "source_relative": "src/bass_handoff/geometry.py",
+      "source_sha256": "d88b8bd37bc2796cb68ad10f9df9d8b0f8312f63b21945f92c7f3770a7b4b16e",
+      "target_relative": "project2_deeptrace/bass/src/bass/geometry.py",
+      "target_sha256": "7c8953ffddd4e5491b808f412f188394dbb17887875313e221225dcddc1bfc5f",
+      "symbols": [
+        "JointTransform",
+        "valid_area_pool"
+      ],
+      "numeric_AST_identity": true,
+      "change": "Import/module boundary only; selected function/class bodies retained verbatim"
+    },
+    {
+      "component": "Agentic_Spatial_Supervision_dataset",
+      "source_relative": "src/bass_v4/roi.py",
+      "source_sha256": "383752878442f7d8352caf277e7197eb4f471d51eca184d60c2c69c3d29c2caf",
+      "target_relative": "project2_deeptrace/bass/src/bass/roi.py",
+      "target_sha256": "aace60881a56f2c2cab9c3d14ef69cf538c17116283d62bc89154d5b83467acd",
+      "symbols": [
+        "GROUPS",
+        "FACE",
+        "ORGANS",
+        "restore_probabilities",
+        "semantic_rois"
+      ],
+      "numeric_AST_identity": true,
+      "change": "Import/module boundary only; selected function/class bodies retained verbatim"
+    },
+    {
+      "component": "Agentic_Spatial_Supervision_dataset",
+      "source_relative": "src/bass_eval/metrics.py",
+      "source_sha256": "02b28c07142ffe78efd93d638dfde711a3e6b8760b354600d8dc1fbd86006156",
+      "target_relative": "project2_deeptrace/bass/src/bass/reference_metrics.py",
+      "target_sha256": "a546b14e5323aa319ae6722087361941697bb1b27d9bb04d6377154b256c1b43",
+      "symbols": [
+        "check_maps",
+        "overlap_iou",
+        "correlations",
+        "diversity"
+      ],
+      "numeric_AST_identity": true,
+      "change": "Import/module boundary only; selected function/class bodies retained verbatim"
+    },
+    {
+      "component": "Agentic_Spatial_Supervision_dataset",
+      "source_relative": "src/bass_eval_v11/metrics.py",
+      "source_sha256": "0a6ea5803404aedc56e26678babb8705c277b8399c859d8b32ecc86a3ad9ee64",
+      "target_relative": "project2_deeptrace/bass/src/bass/external_metrics.py",
+      "target_sha256": "0f95a432d5e0a7da6cbf6ee687e77e452d87c547a4b114a7666a684dedac2462",
+      "symbols": [
+        "raw_topk",
+        "external_agreement",
+        "business_complementarity"
+      ],
+      "numeric_AST_identity": true,
+      "change": "Import/module boundary only; selected function/class bodies retained verbatim"
+    },
+    {
+      "component": "Agentic_Spatial_Supervision_dataset",
+      "source_relative": "src/bass_eval_final/metrics.py",
+      "source_sha256": "0e0d8e2c05d787302106204293929d643a147d52729e3ba50516de282c2620ab",
+      "target_relative": "project2_deeptrace/bass/src/bass/support_metrics.py",
+      "target_sha256": "354c2b2b64bee40a57e5cda6479f5ef4e55de96f5b7b54215fe9fc508b23c0b7",
+      "symbols": [
+        "positive_support",
+        "evidence_diversity"
+      ],
+      "numeric_AST_identity": true,
+      "change": "Import/module boundary only; selected function/class bodies retained verbatim"
+    },
+    {
+      "component": "Explainable_DeepFake/DeepTrace",
+      "source_relative": "src/deeptrace_p0/models.py",
+      "source_sha256": "7da2f72a6d9a1f719a12e580efde44a5e43a11ef819f056e1d2b7349ee715d01",
+      "target_relative": "project2_deeptrace/detector/src/deeptrace/models.py",
+      "target_sha256": "1c6c61edaa94c1c1cdecd2471438d407ac770f60f01bd303b4baf51c1db988d5",
+      "symbols": [
+        "_spatial",
+        "LocalizationHead",
+        "MultiHead",
+        "masked_loss",
+        "FrozenLocalization"
+      ],
+      "numeric_AST_identity": true,
+      "change": "Import/module boundary only; selected function/class bodies retained verbatim"
+    },
+    {
+      "component": "Explainable_DeepFake/DeepTrace",
+      "source_relative": "src/deeptrace_phase1/losses.py",
+      "source_sha256": "d441786661dd098d853caf8df1c171d181eaabebb9e7b146507981893675976a",
+      "target_relative": "project2_deeptrace/detector/src/deeptrace/losses.py",
+      "target_sha256": "cac854ce77484c1257ea88c0168936338bf0b7f86a4e113319a98b26b8090e4e",
+      "symbols": [
+        "response_loss"
+      ],
+      "numeric_AST_identity": true,
+      "change": "Import/module boundary only; selected function/class bodies retained verbatim"
+    },
+    {
+      "component": "Explainable_DeepFake/DeepTrace",
+      "source_relative": "src/deeptrace_phase1/training.py",
+      "source_sha256": "34ce4c3e35cff89cc6ad21fd755e465db131690d1c41f62331c10b56225ef068",
+      "target_relative": "project2_deeptrace/detector/src/deeptrace/training_core.py",
+      "target_sha256": "51384120c74da9114d9f491ecbe991d4cbe55009fd964ceef560f7133421e2d2",
+      "symbols": [
+        "TrainingData",
+        "channel_thresholds",
+        "distributions",
+        "create_head",
+        "infer",
+        "validation_objective",
+        "validation_region_diagnostics"
+      ],
+      "numeric_AST_identity": false,
+      "change": "Original numeric functions retained; TrainingData independently checks grouped split/feature uniqueness and uses Raw availability independently of Norm calibration. New wrapper regression tested."
+    },
+    {
+      "component": "Explainable_DeepFake/DeepTrace",
+      "source_relative": "evaluation/localization/metrics.py",
+      "source_sha256": "a00b7527946a0c7feefd8b808b84c2e1390c4486e63c8c2ed271b934958cd44f",
+      "target_relative": "project2_deeptrace/detector/src/deeptrace/spatial_metrics.py",
+      "target_sha256": "6b44eaf460011ffc96fcb7b674e89c261bff00e90f78f985fb8c396c0ba96a03",
+      "symbols": [
+        "weighted_correlation",
+        "spatial_metrics"
+      ],
+      "numeric_AST_identity": true,
+      "change": "Import/module boundary only; selected function/class bodies retained verbatim"
+    },
+    {
+      "component": "Explainable_DeepFake/DeepTrace",
+      "source_relative": "evaluation/classification/metrics.py",
+      "source_sha256": "db10b3241ee99621f8f08d33479513a1e9061b2f18537e689d7ff347feceadd2",
+      "target_relative": "project2_deeptrace/detector/src/deeptrace/classification_metrics.py",
+      "target_sha256": "1d4ee7e304db579956c74e5cdf5b68006d35029dd2551ef6072e5d8ad708bb07",
+      "symbols": [
+        "ratio",
+        "binary_metrics",
+        "aggregate_video"
+      ],
+      "numeric_AST_identity": true,
+      "change": "Import/module boundary only; selected function/class bodies retained verbatim"
+    },
+    {
+      "component": "DeepFake_Redteam_Attacker",
+      "source_relative": "modules/modifier/parameters.py",
+      "source_sha256": "b79873e809e40894a130dd979271d1c0c4adcb2e688964079d30ac0d89573426",
+      "target_relative": "project1_deepfake_attacker/src/drsf_attacker/modifier/parameters.py",
+      "target_sha256": "c845affa46de19a4b2bf585c3e453305b8126d7e4bd66d6a71512561ee367ae4"
+    },
+    {
+      "component": "DeepFake_Redteam_Attacker",
+      "source_relative": "modules/modifier/operators/base.py",
+      "source_sha256": "17cc4b747d5291d8c1bd734f7762be48f5a1e908e431f99bb6daabc2e94f9c46",
+      "target_relative": "project1_deepfake_attacker/src/drsf_attacker/modifier/operators/base.py",
+      "target_sha256": "17cc4b747d5291d8c1bd734f7762be48f5a1e908e431f99bb6daabc2e94f9c46"
+    },
+    {
+      "component": "DeepFake_Redteam_Attacker",
+      "source_relative": "modules/modifier/operators/color_adjust.py",
+      "source_sha256": "30b720ce75eea3d1aa3e470cec43e979d61c658793a253b61f99c37d10c30dc8",
+      "target_relative": "project1_deepfake_attacker/src/drsf_attacker/modifier/operators/color_adjust.py",
+      "target_sha256": "c88bd7de63d244f805c6cf9aedfcd2e7535e361ffad22f605d451c2368dd39bd"
+    },
+    {
+      "component": "DeepFake_Redteam_Attacker",
+      "source_relative": "modules/modifier/operators/sharpen.py",
+      "source_sha256": "5fe52467f8256f97068dd58b113b4cbada7830c13a53df0348c6881e2369b6e6",
+      "target_relative": "project1_deepfake_attacker/src/drsf_attacker/modifier/operators/sharpen.py",
+      "target_sha256": "6c53f3537915d2748d8a6db57f61d1204b703028f12b564417146ced88ee6d8d"
+    },
+    {
+      "component": "DeepFake_Redteam_Attacker",
+      "source_relative": "modules/modifier/operators/jpeg_recompress.py",
+      "source_sha256": "a5024c68bd2976b758631aa61f6b6b111a9722d6a28dde35b8339bdf40ebc20c",
+      "target_relative": "project1_deepfake_attacker/src/drsf_attacker/modifier/operators/jpeg_recompress.py",
+      "target_sha256": "a2481ede4487e6ad9366a92e911803294d4c993336aa277df8daaa581c4ff21f"
+    },
+    {
+      "component": "DeepFake_Redteam_Attacker",
+      "source_relative": "modules/modifier/operators/gaussian_blur.py",
+      "source_sha256": "e7295cf0a98c801f32d67c56af6be953abe94bc1f191679b9d733c5d8f15f95b",
+      "target_relative": "project1_deepfake_attacker/src/drsf_attacker/modifier/operators/gaussian_blur.py",
+      "target_sha256": "974d783baa18b82a9ff313229b56dd3401f8949c83b860ad8899202ef6b232e5"
+    },
+    {
+      "component": "DeepFake_Redteam_Attacker",
+      "source_relative": "modules/modifier/operators/__init__.py",
+      "source_sha256": "5e0fc33c37cb3ccee939412bd5520142f57235e6aff255db11eff8ef778ee381",
+      "target_relative": "project1_deepfake_attacker/src/drsf_attacker/modifier/operators/__init__.py",
+      "target_sha256": "5e0fc33c37cb3ccee939412bd5520142f57235e6aff255db11eff8ef778ee381"
+    },
+    {
+      "component": "DeepFake_Redteam_Attacker",
+      "source_relative": "modules/modifier/operators/resize_resample.py",
+      "source_sha256": "b6c271428b0007d91e01c45d46b05e7e1cc50b094a2b20fb90232d64fa0bee02",
+      "target_relative": "project1_deepfake_attacker/src/drsf_attacker/modifier/operators/resize_resample.py",
+      "target_sha256": "28e1bf850de4eb07c521d9ee572f6998b8dc1f8efe0f26ce12a966d101726d9d"
+    },
+    {
+      "component": "DeepFake_Redteam_Attacker",
+      "source_relative": "modules/modifier/operators/pixelate.py",
+      "source_sha256": "2aeed482fbed9cad137b2ce5fdcfd8a69b16c63b851128a73c8c02b5ba0a512d",
+      "target_relative": "project1_deepfake_attacker/src/drsf_attacker/modifier/operators/pixelate.py",
+      "target_sha256": "f63159cdf323ffd7fcff12ce8e2ce8bb94908445a1c21c4d6b0ddc308af5deb4"
+    },
+    {
+      "component": "DeepFake_Redteam_Attacker",
+      "source_relative": "modules/modifier/operators/gaussian_noise.py",
+      "source_sha256": "a6a2c835233a375dde4cb9dc874a3745b72311ea29ce0971ead13bc258c7e8e8",
+      "target_relative": "project1_deepfake_attacker/src/drsf_attacker/modifier/operators/gaussian_noise.py",
+      "target_sha256": "c66cedcf1b6a266ae5aac794bf0e713b53699a3327f85e84190fd935bee88a68"
+    },
+    {
+      "component": "DeepFake_Redteam_Attacker",
+      "source_relative": "modules/modifier/operators/crop_pad.py",
+      "source_sha256": "c2e2c72c489177f11352bf3553624f17501890393dd99e5294d96f2f3135bbdf",
+      "target_relative": "project1_deepfake_attacker/src/drsf_attacker/modifier/operators/crop_pad.py",
+      "target_sha256": "ad394e8bd12dfe03c38772b125a752020a4e00465ad7f855c98d1a9fa21765e5"
+    },
+    {
+      "component": "DeepFake_Redteam_Attacker",
+      "source_relative": "modules/generator/workers/process_evidence.py",
+      "source_sha256": "832150960c5d58df4e7b4315a546863a4fd3ea07907593e2c1d0f018e4fa208a",
+      "target_relative": "project1_deepfake_attacker/src/drsf_attacker/workers/process_evidence.py",
+      "target_sha256": "832150960c5d58df4e7b4315a546863a4fd3ea07907593e2c1d0f018e4fa208a"
+    },
+    {
+      "component": "DeepFake_Redteam_Attacker",
+      "source_relative": "modules/generator/workers/inswapper.py",
+      "source_sha256": "29d044fff69e4e122a6d9255ab99e62ac75dd1ec2a8b09dc6b4a250bb555377f",
+      "target_relative": "project1_deepfake_attacker/src/drsf_attacker/workers/inswapper.py",
+      "target_sha256": "3228a3e561013816b71956b15c7a8de2f08cc1ac362a1c4dc7473a7a6d9e034b"
+    },
+    {
+      "component": "DeepFake_Redteam_Attacker",
+      "source_relative": "modules/generator/workers/simswap.py",
+      "source_sha256": "ee687924879feb8bf2332fa21cf8f5c295f8395eb29187867ca839b3438a2089",
+      "target_relative": "project1_deepfake_attacker/src/drsf_attacker/workers/simswap.py",
+      "target_sha256": "0ad353cc13a354a65e086f8fae7382e445485ec852b4cb9217829f2ed722678a"
+    },
+    {
+      "component": "DeepFake_Redteam_Attacker",
+      "source_relative": "modules/generator/workers/v2_day6_blendface.py",
+      "source_sha256": "1e8f980a63e996beb9851dbb63654d3e70c1ac463f6a5ae80fdb1aff5d4a2d67",
+      "target_relative": "project1_deepfake_attacker/src/drsf_attacker/workers/blendface.py",
+      "target_sha256": "e52b7688f21a4a7b6d0c0d28ed0b41e089a46cf0268b1b3c9e25b585e670c3ba"
+    },
+    {
+      "component": "DeepFake_Redteam_Attacker",
+      "source_relative": "modules/generator/workers/liveportrait_static.py",
+      "source_sha256": "51e46936ae56ceeaaf02448477a9af4a0934d9e53141a32e10c78b575ba15806",
+      "target_relative": "project1_deepfake_attacker/src/drsf_attacker/workers/liveportrait.py",
+      "target_sha256": "56a4f12f42c70cba7d90f039fbf22d002ed5abd6e208ef6822714557301d3dbf"
+    },
+    {
+      "component": "DeepFake_Redteam_Attacker",
+      "source_relative": "modules/generator/adapters/v2_day6_reface_pasteback.py",
+      "source_sha256": "5ad5ecf0594374ab88810dfe62bcef10d78aa08acfd212f7960e7624257ecddf",
+      "target_relative": "project1_deepfake_attacker/src/drsf_attacker/workers/alignment.py",
+      "target_sha256": "68a7e0910e7609a974cb2a2c1215da278fd0f90db4ca310f46e4d498642a6c81",
+      "symbols": [
+        "alignment_matrices"
+      ],
+      "numeric_AST_identity": true
+    },
+    {
+      "component": "Agentic_Spatial_Supervision_dataset",
+      "source_relative": "src/paired_mask_generator/geometry.py",
+      "source_sha256": "15ddf80de045c158700dfb1294f662eb5a03c2907f85733e5b824d0a0480cf60",
+      "target_relative": "project2_deeptrace/bass/src/bass/recorded_geometry.py",
+      "target_sha256": "74479a6e8d3f502b738f644db5f80f6d1d62225f5168eb572408139c4ae4b72b",
+      "symbols": [
+        "recorded_geometry"
+      ],
+      "change": "Import/runtime boundary and configurable roots; no new generator or reference math",
+      "selected_numeric_AST_identity": true
+    },
+    {
+      "component": "Agentic_Spatial_Supervision_dataset",
+      "source_relative": "src/bass_eval_v11/adapters.py",
+      "source_sha256": "d73f68c791d4bfe84f66709f1b96b450d6d1680d8192853d3fcf7bc5abedb7ea",
+      "target_relative": "project2_deeptrace/bass/src/bass/reference_models.py",
+      "target_sha256": "412e8c921838d664ef8ea34e5f8f17333e3134b11e0a9def09f8f114c07438e4",
+      "symbols": [
+        "HiFiAdapter",
+        "OmniFDAdapter"
+      ],
+      "change": "Import/runtime boundary and configurable roots; no new generator or reference math",
+      "selected_numeric_AST_identity": false
+    },
+    {
+      "component": "Agentic_Spatial_Supervision_dataset",
+      "source_relative": "src/bass_eval_v11/pipeline.py",
+      "source_sha256": "1fa436ce4891b2f6efc10f92d31c19b057e59096fc6e7201ff5ec89c1bb3f95b",
+      "target_relative": "project2_deeptrace/bass/src/bass/reference_pipeline.py",
+      "target_sha256": "1fa436ce4891b2f6efc10f92d31c19b057e59096fc6e7201ff5ec89c1bb3f95b",
+      "symbols": [
+        "without_ground_truth_loading"
+      ],
+      "change": "Import/runtime boundary and configurable roots; no new generator or reference math",
+      "selected_numeric_AST_identity": true
+    },
+    {
+      "component": "Agentic_Spatial_Supervision_dataset",
+      "source_relative": "scripts/production_df2_worker_v2.py",
+      "source_sha256": "d94d0c2cf43dc456b333a4683ec826b3e9fb9e689be3a060cf566354dc552187",
+      "target_relative": "scripts/df2_worker.py",
+      "target_sha256": "e75da5356a428793121dd10772c4c5b0918dbc370ad3cd3b460f66889a6021ca",
+      "symbols": [],
+      "change": "Parameterized source/assets/GPU; independent strict coverage helper replaces cross-project import; explicit SHA guards; original official inference math retained. No GPU execution."
+    },
+    {
+      "component": "DeepFake_Redteam_Attacker",
+      "source_relative": "core/gate1_day3.py",
+      "source_sha256": "22f3527fc679e270ada64647e6a953c168cccc86927a6e314d87e517cc913969",
+      "target_relative": "project1_deepfake_attacker/src/drsf_attacker/gate.py",
+      "target_sha256": "84006ed87eed11598ab46e30ce7fd44ae5772a2398108f36a09d59dafad13a33",
+      "symbols": [
+        "decide_gate1"
+      ],
+      "change": "Import/runtime boundary and configurable roots; no new generator or reference math",
+      "selected_numeric_AST_identity": true
+    },
+    {
+      "component": "DeepFake_Redteam_Attacker",
+      "source_relative": "modules/source_state/day10.py",
+      "source_sha256": "c3d97ac9750f07cc8469c5e98ebe0763496cdb7f36a8ebcb261c196bc75f12f7",
+      "target_relative": "project1_deepfake_attacker/src/drsf_attacker/source_rules.py",
+      "target_sha256": "50bc8671bde64f18a9edd6a029e5a4f0a2041fb29cad8deb3fdca6f2396d237f",
+      "symbols": [
+        "assess_day10_actions"
+      ],
+      "change": "Import/runtime boundary and configurable roots; no new generator or reference math",
+      "selected_numeric_AST_identity": true
+    },
+    {
+      "component": "DeepFake_Redteam_Attacker",
+      "source_relative": "modules/source_state/rules.py",
+      "source_sha256": "a84ec65312e184fdc744e7444f8bdb740c4b1a405eed9a5e103119374a8c6676",
+      "target_relative": "project1_deepfake_attacker/src/drsf_attacker/quality.py",
+      "target_sha256": "f0f72075148ae6107c9c3a0c991f5cdd05a9ef7ae98fff3050cc07eef47b7bf5",
+      "symbols": [
+        "pilot_basic_quality"
+      ],
+      "change": "Import/runtime boundary and configurable roots; no new generator or reference math",
+      "selected_numeric_AST_identity": true
+    },
+    {
+      "component": "DeepFake_Redteam_Attacker",
+      "source_relative": "modules/source_state/scale.py",
+      "source_sha256": "0cc5b5951c05902ac0243885b15cda5a89e247c5627799ee4911d586b7206231",
+      "target_relative": "project1_deepfake_attacker/src/drsf_attacker/scheduling.py",
+      "target_sha256": "5d2ca1620084d750075b12d2bc48ef887902665fe4f19b43a5e6444ffea36601",
+      "symbols": [
+        "ScaleScheduler"
+      ],
+      "change": "Import/runtime boundary and configurable roots; no new generator or reference math",
+      "selected_numeric_AST_identity": true
+    }
+  ],
+  "new_modules": [
+    "drsf_common.io/model_io",
+    "drsf_attacker.runtime/types/errors",
+    "bass.pipeline/delivery",
+    "deeptrace.runner",
+    "CLI and tests"
+  ],
+  "public_data_or_weights_included": false
+}

@@ -1,0 +1,14 @@
+{
+  "company_publication_authorization": "APPROVED_USER_ATTESTATION",
+  "recorded_date": "2026-12-08",
+  "core_pipeline_implementation_present": true,
+  "real_models_verified": false,
+  "target_5090_verified": false,
+  "modules": {
+    "attacker": "PORTED_CPU_TESTED_NATIVE_MODEL_SMOKE_PENDING",
+    "bass": "NINE_CHANNEL_SYNTHETIC_CPU_TESTED_REAL_MODEL_PENDING",
+    "deeptrace": "CACHE_HEAD_CPU_STEP_TESTED_PUBLIC_CLIP_SMOKE_PENDING",
+    "classification": "METRICS_ONLY_PUBLIC_EFFORT_UNRESOLVED",
+    "NISP_and_business_detector": "OPTIONAL_EXTERNAL_SERVICES_NOT_BUNDLED"
+  }
+}

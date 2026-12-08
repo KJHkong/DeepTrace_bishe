@@ -1,0 +1,10 @@
+{
+  "data_root": "/mnt/data/DRSF/datasets",
+  "weights_root": "/mnt/data/DRSF/weights",
+  "output_root": "/mnt/data/DRSF/outputs",
+  "cache_root": "/mnt/data/DRSF/cache",
+  "device": "cuda",
+  "visible_device": "USER_SELECTED_SINGLE_CARD",
+  "max_gpu_jobs": 1,
+  "original_data_read_only": true
+}

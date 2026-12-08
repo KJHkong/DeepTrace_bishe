@@ -1,0 +1,211 @@
+{
+  "schema_version": 1,
+  "metadata_checked_date": "2026-12-08",
+  "weights_downloaded_here": false,
+  "models": [
+    {
+      "id": "inswapper",
+      "name": "InSwapper 128 + buffalo_l",
+      "official_repo": "https://github.com/deepinsight/insightface",
+      "official_weights_page": "https://github.com/deepinsight/insightface/tree/master/examples/in_swapper",
+      "license": "Code MIT; pretrained face models non-commercial research; inswapper licensing separately documented",
+      "availability": "OFFICIAL_DOCUMENTATION_VERIFIED_BINARY_NOT_DOWNLOADED",
+      "download": {
+        "kind": "manual"
+      },
+      "recommended_directory": "weights/inswapper",
+      "role": "Project01 face swapping",
+      "notes": "Needs inswapper_128.onnx plus buffalo_l detector and recognition. Do not replace the required buffalo_l embedding silently."
+    },
+    {
+      "id": "simswap",
+      "name": "SimSwap 224 / people",
+      "official_repo": "https://github.com/neuralchen/SimSwap",
+      "official_weights_page": "https://github.com/neuralchen/SimSwap/blob/main/docs/guidance/preparation.md",
+      "license": "CC-BY-NC-4.0",
+      "availability": "OFFICIAL_PREPARATION_VERIFIED",
+      "download": {
+        "kind": "manual"
+      },
+      "recommended_directory": "weights/simswap",
+      "role": "Project01 face swapping",
+      "notes": "Get checkpoints.zip, arcface_checkpoint.tar and parsing/79999_iter.pth from author-linked releases. Optional 512 beta is a different configuration."
+    },
+    {
+      "id": "blendface",
+      "name": "BlendFace AEI-Net / BlendSwap",
+      "official_repo": "https://github.com/mapooon/BlendFace",
+      "official_weights_page": "https://drive.google.com/file/d/1ssTKnNVGomtrtPl57EOGzKNz62bh6mSs/view?usp=sharing",
+      "license": "CC-BY-NC-SA-4.0",
+      "availability": "AUTHOR_LINK_VERIFIED_BINARY_NOT_DOWNLOADED",
+      "download": {
+        "kind": "manual"
+      },
+      "recommended_directory": "weights/blendface",
+      "role": "Project01 face swapping",
+      "notes": "Need blendswap.pth, not only the BlendFace identity encoder; also official FFHQ alignment dependencies and DLIB68."
+    },
+    {
+      "id": "liveportrait",
+      "name": "LivePortrait human base + retargeting",
+      "official_repo": "https://github.com/KlingAIResearch/LivePortrait",
+      "official_weights_page": "https://huggingface.co/KlingTeam/LivePortrait",
+      "license": "LivePortrait MIT; bundled InsightFace models retain separate research-only terms",
+      "availability": "HF_METADATA_VERIFIED",
+      "download": {
+        "kind": "hf",
+        "repo_id": "KlingTeam/LivePortrait",
+        "revision": "82a4fa6735ca58432b6ce39301b4b9ee066dea47",
+        "include": [
+          "liveportrait/*",
+          "insightface/*"
+        ]
+      },
+      "recommended_directory": "weights/liveportrait",
+      "role": "Project01 numeric static editing",
+      "notes": "No internal NISP model is included; exact legacy automatic Source Rule mode remains blocked until an approved public replacement is defined."
+    },
+    {
+      "id": "clip_vitl14",
+      "name": "CLIP ViT-L/14 224",
+      "official_repo": "https://github.com/openai/CLIP",
+      "official_weights_page": "https://huggingface.co/openai/clip-vit-large-patch14",
+      "license": "CLIP upstream MIT; model-card use limitations apply",
+      "availability": "HF_METADATA_VERIFIED",
+      "download": {
+        "kind": "hf",
+        "repo_id": "openai/clip-vit-large-patch14",
+        "revision": "32bd64288804d66eefd0ccbe215aa642df71cc41",
+        "include": [
+          "config.json",
+          "preprocessor_config.json",
+          "model.safetensors",
+          "tokenizer*.json",
+          "special_tokens_map.json",
+          "vocab.json",
+          "merges.txt"
+        ]
+      },
+      "recommended_directory": "weights/clip_vitl14",
+      "role": "Project02 frozen localization features",
+      "notes": "224 input, 1 CLS + 256 spatial tokens, hidden 1024. The 336 variant is not interchangeable."
+    },
+    {
+      "id": "effort_public",
+      "name": "Public Effort classification baseline",
+      "official_repo": "https://github.com/YZY-stack/Effort-AIGI-Detection",
+      "official_weights_page": "https://github.com/YZY-stack/Effort-AIGI-Detection",
+      "license": "PUBLIC_RELEASE_LICENSE_NOT_CURRENTLY_VERIFIED",
+      "availability": "CURRENT_RETRIEVAL_UNRESOLVED",
+      "download": {
+        "kind": "manual"
+      },
+      "recommended_directory": "weights/effort_public",
+      "role": "Project02 planned public classifier baseline",
+      "notes": "Search-index evidence exists but current direct README retrieval failed; do not invent a checkpoint URL or substitute the company epoch016 checkpoint."
+    },
+    {
+      "id": "df2_preview",
+      "name": "DefakerOne2 Preview classification backbone",
+      "official_repo": "https://github.com/inclusionAI/DefakerOne2",
+      "official_weights_page": "https://huggingface.co/qcf568/DefakerOne2",
+      "license": "Apache-2.0 per author/model card; component licenses remain",
+      "availability": "HF_HISTORICAL_REVISION_VERIFIED",
+      "download": {
+        "kind": "hf",
+        "repo_id": "qcf568/DefakerOne2",
+        "revision": "fc730e5e8eabad21fd3aecf3c64a34d2bf8cd86f",
+        "include": [
+          "preview/*"
+        ]
+      },
+      "recommended_directory": "weights/df2_preview",
+      "role": "Project02 after-only spatial teacher component",
+      "notes": "This HF snapshot alone does not contain the segmentation head or vit_head. Preview and Release must not be mixed."
+    },
+    {
+      "id": "df2_localization",
+      "name": "DefakerOne2 Preview seg_head + vit_head",
+      "official_repo": "https://github.com/inclusionAI/DefakerOne2",
+      "official_weights_page": "https://www.modelscope.cn/models/DanceText/DefakerOne2",
+      "license": "Apache-2.0 author statement; component licenses remain",
+      "availability": "PARTIAL_PUBLIC_ENDPOINT_VERIFICATION",
+      "download": {
+        "kind": "manual"
+      },
+      "recommended_directory": "weights/df2_localization",
+      "role": "Project02 actual DF2 localization",
+      "notes": "seg_head.pth from author ModelScope revision 027f2ea4e93c072542f37c0c63267823e6ef5edc (HEAD timeout this audit); vit_head at 9aa0b6182bc279ad871e736978c8935f632a1090 (six HEAD checks 200). Full localization not download/runtime verified here."
+    },
+    {
+      "id": "bisenet19",
+      "name": "BiSeNet face parsing + ResNet18",
+      "official_repo": "https://github.com/zllrunning/face-parsing.PyTorch",
+      "official_weights_page": "https://github.com/zllrunning/face-parsing.PyTorch",
+      "license": "Code MIT; inspect checkpoint/training-data terms separately",
+      "availability": "UPSTREAM_CODE_LICENSE_VERIFIED_WEIGHTS_TERMS_PENDING",
+      "download": {
+        "kind": "manual"
+      },
+      "recommended_directory": "weights/bisenet19",
+      "role": "Project02 soft semantic ROI",
+      "notes": "Needs 79999_iter.pth and ResNet18 initialization; 19-class Face/Boundary priors are predictions, not masks of forgeries."
+    },
+    {
+      "id": "hifinet",
+      "name": "HiFi-IFDL general 750001 + center",
+      "official_repo": "https://github.com/CHELSEA234/HiFi_IFDL",
+      "official_weights_page": "https://drive.google.com/drive/folders/1v07aJ2hKmSmboceVwOhPvjebFMJFHyhm?usp=sharing",
+      "license": "Code MIT; checkpoint/dataset-specific terms require review",
+      "availability": "AUTHOR_GENERAL_WEIGHTS_LINK_VERIFIED",
+      "download": {
+        "kind": "manual"
+      },
+      "recommended_directory": "weights/hifinet",
+      "role": "BASS external D1/D2 reference",
+      "notes": "Use general HRNet+NLCDetection and center matching the selected version; not a different localization benchmark checkpoint. RTX5090 port not verified."
+    },
+    {
+      "id": "omnifd",
+      "name": "OmniFD Swin-S ForgeryNet spatial",
+      "official_repo": "https://github.com/haotianll/OmniFD",
+      "official_weights_page": "https://drive.google.com/drive/folders/1Bh8FbF-jiyPtgr7-URNuGAOJhi8kZSEC?usp=sharing",
+      "license": "Code MIT; pretrained components and data retain terms",
+      "availability": "AUTHOR_WEIGHTS_LINK_VERIFIED",
+      "download": {
+        "kind": "manual"
+      },
+      "recommended_directory": "weights/omnifd",
+      "role": "BASS external D1/D2 reference",
+      "notes": "omnifd_swin-s_50k_forgerynet.pth; legacy MMCV 2.0.1/Torch2.0 GPU wheels cannot be assumed to run on Blackwell."
+    },
+    {
+      "id": "dinov3",
+      "name": "DINOv3 dense backbone (future)",
+      "official_repo": "https://github.com/facebookresearch/dinov3",
+      "official_weights_page": "https://github.com/facebookresearch/dinov3#pretrained-models",
+      "license": "Custom DINOv3 license and access grant; not MIT",
+      "availability": "OFFICIAL_ACCESS_WORKFLOW_VERIFIED",
+      "download": {
+        "kind": "manual"
+      },
+      "recommended_directory": "weights/dinov3",
+      "role": "Future Project02 feature fusion only",
+      "notes": "Apply using the official page or gated HF collection. Backbone variant and 14/16 patch-grid alignment are not yet frozen."
+    },
+    {
+      "id": "dlib68",
+      "name": "DLIB 68-point predictor",
+      "official_repo": "https://github.com/davisking/dlib-models",
+      "official_weights_page": "https://github.com/davisking/dlib-models",
+      "license": "Check dlib code license and iBUG training-data restrictions separately",
+      "availability": "OFFICIAL_ENTRY_POINT_PENDING_CHECK",
+      "download": {
+        "kind": "manual"
+      },
+      "recommended_directory": "weights/dlib68",
+      "role": "Project01 native FFHQ target alignment",
+      "notes": "Do not copy a cached predictor without checking its own terms."
+    }
+  ]
+}

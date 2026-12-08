@@ -1,0 +1,31 @@
+[
+  {
+    "task_id": "public_pair_0001",
+    "tool": "inswapper",
+    "group_id": "public_source_group_0001",
+    "split": "train",
+    "inputs": {
+      "source": "/mnt/data/DRSF/data/public/source.png",
+      "target": "/mnt/data/DRSF/data/public/target.png"
+    },
+    "modifier": {
+      "tool_name": "jpeg_recompress",
+      "parameters": {
+        "quality": 85
+      }
+    },
+    "export_process_evidence": true
+  },
+  {
+    "task_id": "public_edit_0001",
+    "tool": "liveportrait_static",
+    "group_id": "public_source_group_0002",
+    "split": "train",
+    "inputs": {
+      "image": "/mnt/data/DRSF/data/public/edit_source.png"
+    },
+    "action": "mouth_closed_to_open",
+    "export_process_evidence": true,
+    "level": "L2"
+  }
+]

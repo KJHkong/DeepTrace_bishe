@@ -1,0 +1,21 @@
+# Optional service images on RTX 5090 · 1208
+
+Project01 also used two team services: action liveness (NISP) for source observations, and a face-forgery Detector for attack evaluation. They are **optional external services** here. No private registry address, credentials, image, internal checkpoint or Detector implementation is included. Exact identities and original deployment commands are in the separately delivered private handoff supplement.
+
+|Service|Historical verified environment|Personal RTX5090 status|Preferred recovery|
+|---|---|---|---|
+|NISP original|Torch1.7.1/CUDA10.2 build, TRT8.2.3, torch2trt0.4, old GPU kernels; original entry requires CUDA; historical Ampere run failed|NOT_VERIFIED; substantial incompatibility risk|Restore the separately verified **CPU compatibility image** first. This is a distinct backend, not the original image with a CPU flag.|
+|Business Detector|NGC22.12; Torch1.14 alpha, CUDA11.8; historical Ampere deployment and asset hashes verified|NOT_VERIFIED; old kernels/libraries may fail|Keep original image immutable; prepare an isolated Blackwell-compatible rebuild and compare exact weights, preprocessing and continuous scores.|
+
+RTX5090 is compute capability12.0 ([NVIDIA](https://www.nvidia.com/content/cuda/cuda-gpus.html)). Driver visibility and `nvidia-smi` do not prove model compatibility. Native cubin coverage, PTX, cuDNN, TRT plugins and custom extensions all matter ([Blackwell compatibility guide](https://docs.nvidia.com/cuda/blackwell-compatibility-guide/index.html)). Older applications containing suitable PTX may JIT; no blanket claim that every old image is impossible. PyTorch introduced Blackwell support with CUDA12.8 wheels in2.7 ([release](https://pytorch.org/blog/pytorch-2-7/)). Updating the host driver alone does not replace container Torch/CUDA/TRT.
+
+## Transport and deployment checklist
+
+1. Check whether the rented instance actually provides a Docker daemon and [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html). An AutoDL development container may not permit nested Docker. Never assume `--gpus` works.
+2. Obtain authorized registry access through a supported network, or transfer a private `docker image save` archive from an authorized machine and `docker image load` it. Verify archive SHA and immutable Image ID/digest. Do not publish registry archives or checkpoints in this repository. Registry login uses the runtime credential store; no passwords in command arguments/configs/docs.
+3. The private supplement gives the values for local variables `NISP_IMAGE`, `NISP_CPU_IMAGE`, `DETECTOR_IMAGE`. Once set locally, readonly checks are `docker image inspect "$DETECTOR_IMAGE"` and `docker image inspect "$NISP_CPU_IMAGE"`. Do not dump environment variables or unfiltered inspect JSON into public logs.
+4. `docker start` requires an existing **container**, not just a loaded image. A loaded image does not restore container port mappings, mounts, GPU settings or launch arguments. Recreate a new container only from audited Entrypoint/Cmd/ports/mounts. Bind RPC to loopback/private network; do not reuse an old machine's GPU index or expose it publicly. No guessed `docker run` command is supplied as verified.
+5. For NISP CPU, verify IDL/schema, startup, ping and one authorized non-sensitive image; record backend identity/FP32. Historical CPU validation does not establish equality with original GPU/TRT FP16.
+6. For Detector GPU, verify actual library/arch coverage, strict checkpoint loading, finite outputs, one-image forward and RPC. Compare against the original backend using identical input bytes and preprocessing. New runtime results need a distinct version; do not silently fix internal weights or relabel another checkpoint.
+
+This migration performed **zero image pulls/exports, service restarts, RPCs or GPU inference**. Current SSH readonly probe lacked configured authentication; historical image observations were not re-labeled as current inspection. Complete target validation on the personal machine. Source observations can meanwhile be imported with SHA bindings; explicit LivePortrait numeric controls and BASS do not require these services. No automatic service substitution is implemented.
