@@ -17,7 +17,7 @@
 |scripts|配置化CLI、环境/下载规划、原模型worker和离线导出工具|
 |tests|数值、几何、缺失性、防覆盖和合成CPU训练测试|
 
-先读三个子项目README，再读[模型](docs/model_weights_guide.md)、[数据](docs/dataset_guide.md)、[环境](docs/environment_guide.md)及[迁移清单](docs/migration_manifest.md)。
+先读[训练数据与评测用途总对照](docs/data_training_and_benchmark_handoff_1208.md)和[公共分类Benchmark](evaluation_benchmark/README.md)，再读三个子项目README以及[模型](docs/model_weights_guide.md)、[数据](docs/dataset_guide.md)、[环境](docs/environment_guide.md)及[迁移清单](docs/migration_manifest.md)。
 
 ## 1. 克隆与个人目录
 
@@ -57,7 +57,7 @@ bash scripts/download_public_weights.sh --model clip_vitl14 --execute --accept-t
 
 只对已核实HF revision提供自动计划；SimSwap、BlendFace、DLIB、DF2定位头、HiFi/Omni等使用指南中的作者入口。DF2 HF Preview本身不含完整定位头；不要混Preview/Release。公开Effort当前精确下载未重新核实，标记缺口，不拿内部epoch016替代。
 
-优先少量FFHQ合法图片构造配对，再取FF++已许可同帧源/伪视频建立公开训练。MMTT/VLFFD、CelebDF/DFDC/DF40用途、来源、申请和许可证见数据指南。先按源图/目标图/身份/视频的已知连接建组再划分，SHA不重复不等于无身份泄漏。未见Generator/跨Dataset Test最后一次使用。
+**个人训练数据尚未逐样本冻结，下面是来源和构建方案，不是已经取得的训练Release。** 优先少量FFHQ合法图片构造配对，再取FF++已许可Train同帧源/伪视频建立公开训练。官方Val只作选择，Test保留最终评测；不要将全部FF++数据都作为训练。MMTT/VLFFD、CelebDF/DFDC/DF40用途、来源、申请和许可证见数据指南。先按源图/目标图/身份/视频的已知连接建组再划分，SHA不重复不等于无身份泄漏。未见Generator/跨Dataset Test最后一次使用。
 
 ## 4. Project01最小真实Smoke
 
@@ -120,7 +120,7 @@ CUDA_VISIBLE_DEVICES=0 python scripts/train_localization.py \
 
 原单/多头和Huber/加权/分区Loss已迁移，AdamW、有限梯度、clip1、Val选Checkpoint、Train均值/零基线和Test指标可执行。分类器未被加载或更新；没有分类性能提高证据。当前移植CLI使用新Run独占目录，**不提供自动训练断点恢复**；不要绕过已有目录保护。自行新增恢复需绑定输入/配置/Checkpoint并测试，不能宣称继承旧固定实验恢复语义。
 
-分类连续分数重算：`python scripts/evaluate_classification.py --help`。仅对真实保存预测计算BA/AUC/Recall/FPR等；没有Effort推理入口时不制造结果。视频聚合明确四帧完整性，部分帧不补齐。
+分类连续分数重算：`python scripts/evaluate_classification.py --help`。仅对真实保存预测计算BA/AUC/Recall/FPR等；没有Effort推理入口时不制造结果。该旧重算接口的视频聚合约定四帧完整性，部分帧不补齐；它不是新公共Benchmark的32帧协议。正式公共分类评测用[evaluation_benchmark](evaluation_benchmark/README.md)的独立Runner和冻结处理版本。
 
 ## 7. 测试与验收层级
 
@@ -135,3 +135,7 @@ CUDA_VISIBLE_DEVICES=0 python scripts/train_localization.py \
 后续：公开数据重新分组与Norm、同预算单/多头、独立空间真值和未知Generator验证；再做CLIP与DINOv3独立表示对照、网格对齐/融合、有界部分解冻和分类+定位联合Loss。DINOv3融合/联合训练尚未实现。跨视频/身份泄漏、教师训练重叠、压缩捷径、人脸先验与趋零塌缩都需控制。
 
 用户决定研究方向与授权；网页GPT辅助方法和实验设计；服务器Codex按当前代码实施、验证和保留证据。建议不是实验结果。下一窗口先读本文件及MIGRATION_STATE，不重写历史成绩、不搬业务数据、不用原公司GPU编号或密钥。
+
+## 9. 公共分类Benchmark补充 · 1208
+
+DFCEB-v1.0-processed32已完成本地限定版本验收，公开代码/协议/模板已提交。它复用作者人脸帧、最多32帧，保留缺失；不是原视频端到端或完整Effort七库八方法复现。媒体和本机清单不随Git发布，个人服务器需要自行取得并生成SHA绑定。训练/生成素材、定位弱监督、分类训练、Val与最终Test用途见[总对照](docs/data_training_and_benchmark_handoff_1208.md)。若训练用了InSwap/BlendFace/SimSwap，对应DF40切片不能再称该模型的未见方法。

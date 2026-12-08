@@ -10,3 +10,5 @@
 6. 保存实际环境lock、显存/耗时/分数回归，再扩大公开实验；不把DINOv3和联合训练写为已实现。
 
 `scripts/smoke_test.py --level pipeline`返回3表示代码接口已在但仍需真实模型Smoke；返回2才是状态未就绪。包装校验成功不等于模型加载成功。
+
+训练/评测先读[用途总对照](data_training_and_benchmark_handoff_1208.md)：训练成员还需个人冻结；FF++仅Train训练、Val选择、Test评测。公共分类Benchmark使用[独立目录](../evaluation_benchmark/README.md)的最多32帧协议，不使用旧四帧重算结果冒充。若训练包含三种Project01换脸方法，对应DF40切片属于已见方法，不作为未知方法证据。

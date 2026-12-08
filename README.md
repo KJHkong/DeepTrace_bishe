@@ -10,6 +10,7 @@
 - [Project01：Swapping / LivePortrait / Modifier / Gate](project1_deepfake_attacker/README.md)
 - [BASS：九通道、评价与Patch目标](project2_deeptrace/bass/README.md)
 - [DeepTrace：单/多头、损失和Benchmark](project2_deeptrace/detector/README.md)
+- [训练数据与评测用途总对照](docs/data_training_and_benchmark_handoff_1208.md) · [公共分类Benchmark](evaluation_benchmark/README.md)
 - [公开模型](docs/model_weights_guide.md) · [公开数据](docs/dataset_guide.md) · [环境](docs/environment_guide.md)
 - [两套团队服务的5090兼容性](docs/container_services_5090_1208.md)
 - [源文件迁移与验证清单](docs/migration_manifest.md)

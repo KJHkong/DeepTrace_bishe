@@ -1,5 +1,7 @@
 # 公开数据获取与划分 · 1208
 
+**先看[训练与评测用途总对照](data_training_and_benchmark_handoff_1208.md)。本页是资源发现指南，不是已冻结训练清单；最终公共Test以[evaluation_benchmark](../evaluation_benchmark/README.md)为准。**
+
 本轮未下载数据正文。精确清单为[public_datasets.json](../configs/public_datasets.json)；个人数据放`/mnt/data/DRSF/datasets/`，不入Git。
 
 FFHQ作者另有不用于开发或改进人脸识别技术的用途说明；须结合本研究用途、逐图原许可与署名要求审查，不能只看到公开下载就推定任意使用。
@@ -26,7 +28,7 @@ MMTT在个人环境下载（需要已安装HF CLI，预先评估完整卷与解�
 hf download LianJC/MMTT-Dataset --repo-type dataset --revision 5cd876de694c3cb196545f1fe5d2ac3a82a85a05 --local-dir /mnt/data/DRSF/datasets/mmtt/raw
 ```
 
-按作者说明显式顺序拼接00–05卷，校验完整性后安全解压；不能随意把每卷当独立tar提取，也不能将未经核验的归档路径直接写到根目录。FF++与Celeb-DF使用个人获得的作者下载脚本/链接；DFDC在接受规则后可用`kaggle competitions download -c deepfake-detection-challenge -p /mnt/data/DRSF/datasets/dfdc/raw`。本轮未执行这些命令。
+按作者说明显式顺序拼接00–05卷，校验完整性后安全解压；不能随意把每卷当独立tar提取，也不能将未经核验的归档路径直接写到根目录。FF++与Celeb-DF使用个人获得的作者下载脚本/链接；下述Kaggle命令是一般资源获取入口，可能下载整套竞赛资产，并不等于精确取得DFCEB的5000条labeled Test；正式Benchmark优先按其独立指南取得所需部分及对应标签。DFDC在接受规则后可用`kaggle competitions download -c deepfake-detection-challenge -p /mnt/data/DRSF/datasets/dfdc/raw`。本轮未执行这些命令。
 
 每个输入/生成Pair保留image SHA、Source/Target/video/frame/PTS、生成工具与版本、变换链、许可来源和Split。先在原始身份/视频/来源连通组上划分，再生成与抽帧；关联Source与Target不跨集合。多帧、多个Modifier版本和空间/文本派生标注不能被当独立新样本任意拆分。未知身份保持UNKNOWN。
 
