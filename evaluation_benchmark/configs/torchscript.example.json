@@ -1,0 +1,12 @@
+{
+ "kind":"torchscript",
+ "checkpoint":"/mnt/data/DRSF/weights/your_authorized_classifier.ts",
+ "device":"cpu",
+ "input_size":224,
+ "mean":[0.48145466,0.4578275,0.40821073],
+ "std":[0.26862954,0.26130258,0.27577711],
+ "output":"two_logits",
+ "fake_index":1,
+ "training_datasets":"REPLACE_WITH_ACTUAL_TRAINING_LINEAGE",
+ "example_only":true
+}

@@ -1,0 +1,30 @@
+{
+  "version": "DFCEB-v1.0-processed32",
+  "status": "FROZEN_PROTOCOL_REBUILD_MANIFEST_ON_OWN_AUTHORIZED_MEDIA",
+  "domain": "ff",
+  "methods": [
+    "BlendFace",
+    "InSwap",
+    "SimSwap"
+  ],
+  "target_methods": 8,
+  "planned_per_method": {
+    "REAL": 140,
+    "FAKE": 140
+  },
+  "physical_FAKE_directories": {
+    "BlendFace": 140,
+    "InSwap": 118,
+    "SimSwap": 140
+  },
+  "shared_REAL_count": 140,
+  "no_pooled_replication_as_independent_units": true,
+  "unseen": "per-model training lineage gate",
+  "missing_methods": [
+    "UniFace",
+    "MobileSwap",
+    "e4s",
+    "FaceDancer",
+    "FSGAN"
+  ]
+}

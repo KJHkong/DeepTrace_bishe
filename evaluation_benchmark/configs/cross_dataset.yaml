@@ -1,0 +1,40 @@
+{
+  "version": "DFCEB-v1.0-processed32",
+  "status": "FROZEN_PROTOCOL_REBUILD_MANIFEST_ON_OWN_AUTHORIZED_MEDIA",
+  "datasets": [
+    {
+      "id": "ffpp_c23",
+      "role": "in_domain_control",
+      "planned": 700,
+      "REAL": 140,
+      "FAKE": 560
+    },
+    {
+      "id": "celebdf_v2",
+      "role": "cross_dataset",
+      "planned": 518,
+      "REAL": 178,
+      "FAKE": 340
+    },
+    {
+      "id": "dfd_google_local_candidates",
+      "role": "cross_dataset_derived",
+      "planned": 3429,
+      "REAL": 363,
+      "FAKE": 3066,
+      "publisher_nominal_FAKE": 3068,
+      "missing_names": "NOT_KNOWN"
+    },
+    {
+      "id": "dfdc_labeled_test",
+      "role": "cross_dataset",
+      "planned": 5000,
+      "REAL": 2500,
+      "FAKE": 2500,
+      "preview": false
+    }
+  ],
+  "Effort_cross_dataset_coverage": "3/7 plus FF++control,not4/7",
+  "no_rebalancing": true,
+  "faceshifter_included": false
+}

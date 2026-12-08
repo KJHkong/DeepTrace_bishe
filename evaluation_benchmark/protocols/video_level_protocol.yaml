@@ -1,0 +1,31 @@
+{
+  "version": "DFCEB-v1.0-processed32",
+  "status": "FROZEN_PROTOCOL_REBUILD_MANIFEST_ON_OWN_AUTHORIZED_MEDIA",
+  "scope": "classification_only",
+  "media_kind": "author_face_frames",
+  "raw_video_equivalence": false,
+  "positive_class": "FAKE",
+  "sampling": {
+    "maximum": 32,
+    "order": "numeric temporal stem",
+    "formula": "floor(i*(n-1)/(k-1)),inclusive endpoints;k=1middle",
+    "short_sequence": "all available,not padded",
+    "identity_preserving_media": true
+  },
+  "preprocessing": {
+    "bench": "reuse author existing crops",
+    "model": "explicit model-native transform,recorded",
+    "multi_face": "upstream track unknown;not full multi-person-video certification"
+  },
+  "aggregation": "mean(all_selected_valid_frame_p_FAKE)",
+  "failure": "any selected frame failed => INCOMPLETE; keep planned denominator",
+  "score_policy": "continuous[0,1]fake score,not verbal confidence",
+  "threshold_policy": "fixed0.5 or independent-calibration-only; test ROC operating points are diagnostics",
+  "bootstrap": {
+    "level": "source group or video",
+    "iterations": 2000,
+    "confidence": 0.95,
+    "seed": 1208
+  },
+  "formal_scores_generated": false
+}
