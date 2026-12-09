@@ -1,22 +1,40 @@
-# 固定处理和运行协议
+# DFCEB V1.1 四层分类协议 · 1209
 
-1. 成员：FF++官方test源对展开140源视频与每方法140有向伪造；四方法Deepfakes/Face2Face/FaceSwap/NeuralTextures。CDF只读作者518清单，并交叉检查数字与目录标签。DFD枚举名义来源中的本处理版本3429条，标derived。DFDC严格读取`is_fake`且拒绝未知值。DF40限定FF域，每方法共享140真实参考，计划140假。
-2. 存储帧数n，k=min(n,32)；按数值文件stem时间排序，重复时间ID报错。n>32时第i位置`floor(i*(n-1)/(k-1))`，含两端；短序列全用，不复制填充。已有同像素不同时间帧只标记，不按分数重选。
-3. Bench不重编码、不二次Haar裁脸；作者预处理脸图进入模型声明的resize/normalize。原视频接口`dfceb.video.decode_selected`仅验证了合成AVI；多人脸/track需另固定协议并验收，不能把本版本称原视频处理完全复现。
-4. 有效视频要求所有选定帧获得有限[0,1]p_FAKE；均值为video_score。一帧ERROR/INVALID/UNKNOWN则视频INCOMPLETE，无剩余帧补均值。缺失视频保留计划分母。
-5. 模型固定、确定性图像分类器同一SHA可复用分数，包括失败/未知，避免DF40真实参考重复推理。随机或上下文依赖模型应另设计明确版本，不直接套用此缓存语义。
-6. 各模型固定同一成员和索引。Run独占新目录，无自动恢复/重发；中断后保留attempts，先人工核对已派发状态，不能换Run无条件重发可能收费的调用。
+原DFCEB-v1.0-processed32清单不覆盖。V1.1在同一处理定义下分为四层，配置见`protocols/v1_1/`；数据冻结状态以本轮最终收据为准，配置文件存在不代表实测已通过。
 
-## 分开带帧的两个清单
+|层|范围|计划与当前媒体|
+|---|---|---|
+|L1 同域|FF++ c23 Official Test，4方法|140R/560F，700|
+|L2 跨库|CDF-v2、Google DFD derived、DFDC labeled Test|518＋3429＋5000计划；8651可用，DFDC缺296；DFD相对名义发布仍缺2F|
+|L3 跨方法|DF40 FF域八方法|每方法共享140R＋140F计划；InSwapper118F、e4s115F，其余140F；2240逻辑成员/2193可用|
+|L4 业务/攻击|明确授权的本机私有清单|不发布私有成员、路径、模型实现或运行日志；不混公共论文Macro|
 
-`build_local_release.py`保留两个`*_planned.jsonl`原成员计划，`integrity/units.jsonl`保存原审计结果；审计完成后自动生成两个`*_bound.jsonl`供正式Runner使用。后者保持所有计划成员（包括缺失），将已证实内容相同的序列合并重采样group，同时记录原group。`content_equivalence.json`保存逐组证据；不更改GT和发布ID。
+八方法是BlendFace、InSwapper、SimSwap、UniFace、MobileSwap、e4s、FaceDancer、FSGAN。FaceDan/InSwap/MobSwap等保留别名。新增五方法的REAL索引逐一验证等于官方FF++140Test；MobileSwap索引Test中的718条非目标配对明确排除；e4s缺25索引ID单列，不从其他视频补齐。
 
-另外生成`*_unique_content_available.jsonl`作为**去重且仅有效媒体**的具名敏感性子集，不替换主计划分母。按每库/每DF40方法内部、相同有序RGB形状/像素序列确定性保留最小unit_id；三方法共享REAL仍各自保留。相同选定帧不等于原视频全长一致，报告时写明范围。当前DFD分发发现7对同标签REAL整存储序列重复；原363R保留，唯一内容敏感性为356R。不同标签的相同选定序列会阻断构建，先调查，不自动改标签。
+## 相同输入与失败
 
-`run_benchmark.py`输出逐帧/视频JSONL与CSV、每帧dispatch记录、run_config、metrics.json、scorecard.csv、summary.md、invalid_predictions.csv及receipt。保存权重/配置/代码/Manifest/协议身份。YAML配置使用JSON兼容子集，解析器不接收任意YAML语法。
+- 原作者预处理人脸帧，按数值时间ID排序。n≤32全用，n>32选`floor(i*(n−1)/(k−1))`含端点；不补帧、不因分数/脸框优劣重抽。原视频、原face track与完整多人脸裁剪链未全部复现，不能称严格复现Effort所有前处理。
+- 模型间固定同一视频/帧清单与原始字节SHA；各模型只保留自己原生预处理。新媒体从完整归档序列确定最多32帧，旧4帧稀疏子集不冒称短序列。
+- 每帧连续p_FAKE，视频为全部已选有效帧算术均值。一帧失败则视频INCOMPLETE，无剩余均值补齐。缺失/未验证索引槽位无图片不送模型，但保留计划分母。
+- SHA每次派发前校验，保存attempt与真实结果；不把ERROR/INVALID/UNKNOWN改成REAL，不自动重发。确定性单图模型共享SHA可缓存预测及失败；新Run不可绕过未知请求记录。
+- 静态图以单帧单位记录，L4的业务类别和生成攻击来源分开；图片与视频不拼池当同一统计单位。
 
-FF++按源对组bootstrap；其他无绑定身份时只按video组，不能据此证明身份独立。相同源/视频已知跨模型Train/Test时先处理泄漏；完全不同SHA不能排除同人/同源。
+## 统计与模型暴露
 
-协议参考[Effort实验部分](https://arxiv.org/html/2411.15633v3#S4.SS1)，但这里的确定性时间抽样、严格失败规则不声称逐行复现其不同配置/loader。论文数值只能在相同成员、预处理、聚合下直接比较。
+各库、各方法独立报告，L1控制不混入跨库平均。Cross-Method等权Macro：`sum(method AUC)/N_methods`；不按帧数/样本数加权，不池化重复REAL。固定八方法之一没有定义AUC时完整八方法Macro为N/A，可另列具名available-method Macro及其方法名单。
 
-补充内容交叉：DF40 BlendFace与SimSwap的`880_135`在本次选定帧上内容相同，标签均为FAKE。保留两个方法的发布成员并使用原FF++配对来源组，不当作两个独立来源；这不证明两个Generator整体等价。
+默认2000次source/video-group bootstrap；同一次重采样对全部方法共用相同来源组抽样，使共享REAL一起出现。FF++140源视频属于70官方配对来源组；无完整身份闭包时不能声称身份独立。95%区间的有效重采样N与未定义分母必须保留。
+
+固定0.5或独立Calibration阈值；禁止Test最佳F1选阈值。模型/Teacher用过某方法就不能称对应切片是该任务分支的未见方法；数据协议冻结不替模型认证无泄漏。
+
+## 可执行入口
+
+旧三方法Builder默认保持兼容。新八方法需取得作者分发索引并填写`configs/v1_1/df40_eight_registry.example.json`，本机根路径另存私有配置。
+
+```bash
+python scripts/build_extended_release.py --roots configs/paths.local.json --registry configs/df40_registry.local.json --output manifests/releases/new_candidate --workers 1
+python scripts/run_benchmark.py --manifest manifests/releases/new_candidate/L1_bound.jsonl --roots configs/paths.local.json --adapter configs/classifier.local.json --layer L1 --output predictions/model_L1
+python scripts/run_benchmark.py --manifest manifests/releases/new_candidate/L3_bound.jsonl --roots configs/paths.local.json --adapter configs/classifier.local.json --layer L3 --expected-methods BlendFace InSwapper SimSwap UniFace MobileSwap e4s FaceDancer FSGAN --output predictions/model_L3
+```
+
+L2同理，L4仅显式私有清单。层错误在模型加载前拒绝；默认串行、独占新输出、不自动重试。JSON兼容YAML配置需要与清单/代码绑定。构建器只产候选；完整数据/协议/真实模型Smoke及保全验收后才冻结。

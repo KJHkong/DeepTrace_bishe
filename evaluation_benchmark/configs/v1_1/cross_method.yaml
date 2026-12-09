@@ -1,0 +1,55 @@
+{
+  "version": "DFCEB-v1.1-processed32",
+  "status": "FROZEN_WITH_DECLARED_MISSING_MEDIA",
+  "positive_class": "FAKE",
+  "sampling": {
+    "maximum": 32,
+    "order": "numeric temporal frame ID",
+    "formula": "floor(i*(n-1)/(k-1));inclusive endpoints",
+    "short": "use all,never pad",
+    "identical_inputs_across_models": true
+  },
+  "aggregation": "strict mean of all selected frame p_FAKE;any failure=>INCOMPLETE",
+  "thresholds": [
+    "fixed0.5",
+    "independent bound calibration,never test-tuned"
+  ],
+  "bootstrap": {
+    "iterations": 2000,
+    "seed": 1209,
+    "unit": "original source/video group",
+    "cross_method": "joint shared group draw across methods; equal method macro,no pooled reference copies"
+  },
+  "unit": "video/author face sequence; images separately in L4",
+  "formal_model_performance": false,
+  "layer": "L3",
+  "dataset": "df40_ff",
+  "methods": [
+    "BlendFace",
+    "InSwapper",
+    "SimSwap",
+    "UniFace",
+    "MobileSwap",
+    "e4s",
+    "FaceDancer",
+    "FSGAN"
+  ],
+  "method_aliases": {
+    "InSwap": "InSwapper",
+    "inswap": "InSwapper",
+    "InSwapper": "InSwapper",
+    "MobSwap": "MobileSwap",
+    "MobileFaceSwap": "MobileSwap",
+    "MobileSwap": "MobileSwap",
+    "FaceDan": "FaceDancer",
+    "facedancer": "FaceDancer",
+    "FaceDancer": "FaceDancer"
+  },
+  "shared_real_pool": "official per-method Real Test index verified equal to FFPP140 Test",
+  "expected_fake_pairs": 140,
+  "no_admission_from_directory_alone": true,
+  "e4s_index_missing": 25,
+  "mobileswap_extra_index_members_excluded": 718,
+  "macro": "equal-method;require all expected methods for full Macro,otherwise N/A with explicit available-only Macro",
+  "admitted_methods": 8
+}

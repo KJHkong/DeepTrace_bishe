@@ -5,6 +5,8 @@ from .io import rows,sha256,bind,jsonout,jsonlout,resolve_media
 from .protocol import aggregate_video,validate_integrity_manifest
 from .metrics import classification_metrics,cluster_intervals,roc_tpr_at_fpr
 from .reporting import write_scorecard
+from .layer_protocol import layer_for
+from .macro import method_macro
 
 
 def csvout(path,records):
@@ -14,11 +16,13 @@ def csvout(path,records):
   for row in records:w.writerow({k:row.get(k) for k in keys})
 
 
-def run_predictions(manifest,roots,adapter,output,bootstrap=2000,threshold=.5,threshold_provenance=None,protocol_binding=None):
+def run_predictions(manifest,roots,adapter,output,bootstrap=2000,threshold=.5,threshold_provenance=None,protocol_binding=None,layer=None,expected_methods=None,purpose="EVALUATION"):
  units=rows(manifest);validate_integrity_manifest(units)
  if not units:raise ValueError('Nonempty evaluation membership required')
+ if layer is not None and (layer not in ['L1','L2','L3','L4'] or any(layer_for(u)!=layer for u in units)):raise ValueError('Declared layer/membership mismatch')
+ if expected_methods is not None and any(u['dataset']!='df40_ff' for u in units):raise ValueError('Method macro requires a separate DF40 population')
  out=Path(output);out.mkdir(parents=True,exist_ok=False);predictions=[];videos=[];attempts=0;score_cache={};reused=0
- jsonout(out/'run_config.json',dict(code={p.name:bind(p) for p in sorted(Path(__file__).parent.glob('*.py'))},protocol=protocol_binding,threshold_provenance=threshold_provenance or {'source':'CALLER_DECLARED_NOT_INDEPENDENTLY_CERTIFIED'},manifest=bind(manifest),roots=roots,adapter_type=type(adapter).__name__,adapter_metadata=getattr(adapter,'metadata',{}),bootstrap=bootstrap,threshold=threshold,automatic_retries=0))
+ jsonout(out/'run_config.json',dict(code={p.name:bind(p) for p in sorted(Path(__file__).parent.glob('*.py'))},protocol=protocol_binding,threshold_provenance=threshold_provenance or {'source':'CALLER_DECLARED_NOT_INDEPENDENTLY_CERTIFIED'},manifest=bind(manifest),roots=roots,adapter_type=type(adapter).__name__,adapter_metadata=getattr(adapter,'metadata',{}),bootstrap=bootstrap,threshold=threshold,automatic_retries=0,layer=layer,purpose=purpose,expected_methods=expected_methods))
  for index,unit in enumerate(units):
   frames=[]
   for frame in unit['frames'] if unit['status']=='VALID' else []:
@@ -54,6 +58,7 @@ def run_predictions(manifest,roots,adapter,output,bootstrap=2000,threshold=.5,th
   result['ROC_TPR_at_FPR']={str(v):roc_tpr_at_fpr([r['label'] for r in valid],[r['score'] for r in valid],v) for v in [.01,.001]}
   if bootstrap:result['CI']=cluster_intervals(chosen,bootstrap)
   metrics[dataset+('/'+method if method else '')]=result
+ if expected_methods is not None:jsonout(out/'macro_metrics.json',method_macro(videos,expected_methods,bootstrap))
  jsonout(out/'metrics.json',metrics)
  write_scorecard(out,metrics)
  csvout(out/'invalid_predictions.csv',[r for r in predictions if r['status']!='VALID'])

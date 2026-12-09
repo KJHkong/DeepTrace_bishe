@@ -47,7 +47,8 @@ def audit_release(units,roots,output,maximum=32,workers=1,reuse_progress=None):
   for i,row in enumerate(units):
    folder=Path(roots[row['root']])/row['relative_path'];entry=dict(row,frames=[],available_frames=0,status='MISSING_MEDIA',source_path=str(folder))
    try:
-    files=frame_files(folder);entry['available_frames']=len(files)
+    files=[] if row.get('index_member_missing') else frame_files(folder);entry['available_frames']=len(files)
+    if row.get('index_member_missing'):entry['status']='INDEX_MEMBER_MISSING'
     if files:
      selected=select_indices(len(files),maximum);entry['status']='VALID';entry['selection_indices']=selected
      jobs=[]

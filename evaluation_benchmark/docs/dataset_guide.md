@@ -38,3 +38,11 @@ SBI CVPR2022 [补充Table9](https://openaccess.thecvf.com/content/CVPR2022/suppl
 ## 空间规划
 
 预处理测试部分建议先留80–120GiB（含临时余量及一个小模型），是规划而非已核验包大小。保留归档和展开双份、全原视频、全DFDC、完整DF40或VLM大权重另算。优先选部分下载、原位复用和软链接；切勿把机器间软链接当可携带数据。
+
+## V1.1八方法补充 · 1209
+
+新增UniFace/MobileSwap/e4s/FaceDancer/FSGAN，从完整作者归档序列提取每视频最多32帧，不需运行Generator。原论文/权重入口见[五方法核验](../reports/DF40_ADDITIONAL_FIVE_METHODS_REVIEW.md)。此前UniFace/FSGAN20视频×4帧不能冒称完整处理版本。
+
+五方法REAL Test均核实为FF++140池；MobileSwap原Test858FAKE中718不属目标Test配对，必须排除，e4s仅115/140，余25保留INDEX_MEMBER_MISSING。八方法Registry需要原分发索引，模板不含受限清单；根目录和relative_prefix依本人下载版设置。缺失保留计划分母，不能拿别的视频补齐。
+
+先运行Builder构建候选，再做真实模型RF/各层Smoke和来源独立性准入，才能冻结本机版本。软件流程通过不能当定位/检测性能证明。每个正式模型Run保存实际Prompt/预处理/代码/模型/清单身份、失败和结果。

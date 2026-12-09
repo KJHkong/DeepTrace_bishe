@@ -1,0 +1,61 @@
+{
+  "version": "DFCEB-v1.1-processed32",
+  "methods": [
+    {
+      "name": "BlendFace",
+      "root": "df40",
+      "relative_prefix": "DF40/blendface/blendface/ff/frames",
+      "index_file": "/mnt/data/DRSF/datasets/df40_metadata/blendface_ff.json",
+      "index_key": "blendface_ff"
+    },
+    {
+      "name": "InSwapper",
+      "root": "df40",
+      "relative_prefix": "DF40/inswap/ff/frames",
+      "index_file": "/mnt/data/DRSF/datasets/df40_metadata/inswap_ff.json",
+      "index_key": "inswap_ff"
+    },
+    {
+      "name": "SimSwap",
+      "root": "df40",
+      "relative_prefix": "DF40/simswap/ff/frames",
+      "index_file": "/mnt/data/DRSF/datasets/df40_metadata/simswap_ff.json",
+      "index_key": "simswap_ff"
+    },
+    {
+      "name": "UniFace",
+      "root": "df40_added",
+      "relative_prefix": "uniface/ff/frames",
+      "index_file": "/mnt/data/DRSF/datasets/df40_metadata/uniface_ff.json",
+      "index_key": "uniface_ff"
+    },
+    {
+      "name": "MobileSwap",
+      "root": "df40_added",
+      "relative_prefix": "mobileswap/ff/frames",
+      "index_file": "/mnt/data/DRSF/datasets/df40_metadata/mobileswap_ff.json",
+      "index_key": "mobileswap_ff"
+    },
+    {
+      "name": "e4s",
+      "root": "df40_added",
+      "relative_prefix": "e4s/ff/frames",
+      "index_file": "/mnt/data/DRSF/datasets/df40_metadata/e4s_ff.json",
+      "index_key": "e4s_ff"
+    },
+    {
+      "name": "FaceDancer",
+      "root": "df40_added",
+      "relative_prefix": "facedancer/ff/frames",
+      "index_file": "/mnt/data/DRSF/datasets/df40_metadata/facedancer_ff.json",
+      "index_key": "facedancer_ff"
+    },
+    {
+      "name": "FSGAN",
+      "root": "df40_added",
+      "relative_prefix": "fsgan/ff/frames",
+      "index_file": "/mnt/data/DRSF/datasets/df40_metadata/fsgan_ff.json",
+      "index_key": "fsgan_ff"
+    }
+  ]
+}

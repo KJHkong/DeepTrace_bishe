@@ -1,0 +1,90 @@
+{
+  "methods": [
+    {
+      "name": "UniFace",
+      "folder": "uniface",
+      "official_repo": "https://github.com/xc-csc101/UniFace",
+      "original_paper": "https://www.ecva.net/papers/eccv_2022/papers_ECCV/papers/136750053.pdf",
+      "ff_domain_available_in_publisher": true,
+      "local_status": "ADMITTED_FULL140_FAKE_TEST",
+      "reference_pool": "official Real Test matches FFPP140",
+      "inference_generation_required": false,
+      "available_fake_videos": 140,
+      "real_reference_count": 140,
+      "real_model_smoke": "PASS_NATIVE_DETECTOR_AND_INTERN_2B_4B"
+    },
+    {
+      "name": "MobileSwap",
+      "folder": "mobileswap",
+      "official_repo": "https://github.com/Seanseattle/MobileFaceSwap",
+      "original_paper": "https://arxiv.org/abs/2201.03808",
+      "ff_domain_available_in_publisher": true,
+      "local_status": "ADMITTED_FULL140_FAKE_TEST",
+      "reference_pool": "official Real Test matches FFPP140",
+      "inference_generation_required": false,
+      "available_fake_videos": 140,
+      "real_reference_count": 140,
+      "real_model_smoke": "PASS_NATIVE_DETECTOR_AND_INTERN_2B_4B"
+    },
+    {
+      "name": "e4s",
+      "folder": "e4s",
+      "official_repo": "https://github.com/e4s2022/e4s",
+      "original_paper": "https://arxiv.org/abs/2211.14068",
+      "ff_domain_available_in_publisher": true,
+      "local_status": "ADMITTED_WITH_DECLARED_MISSING",
+      "reference_pool": "official Real Test matches FFPP140",
+      "inference_generation_required": false,
+      "available_fake_videos": 115,
+      "real_reference_count": 140,
+      "real_model_smoke": "PASS_NATIVE_DETECTOR_AND_INTERN_2B_4B"
+    },
+    {
+      "name": "FaceDancer",
+      "folder": "facedancer",
+      "official_repo": "https://github.com/felixrosberg/FaceDancer",
+      "original_paper": "https://arxiv.org/abs/2210.10473",
+      "ff_domain_available_in_publisher": true,
+      "local_status": "ADMITTED_FULL140_FAKE_TEST",
+      "reference_pool": "official Real Test matches FFPP140",
+      "inference_generation_required": false,
+      "available_fake_videos": 140,
+      "real_reference_count": 140,
+      "real_model_smoke": "PASS_NATIVE_DETECTOR_AND_INTERN_2B_4B"
+    },
+    {
+      "name": "FSGAN",
+      "folder": "fsgan",
+      "official_repo": "https://github.com/YuvalNirkin/fsgan",
+      "original_paper": "https://arxiv.org/abs/1908.05932",
+      "ff_domain_available_in_publisher": true,
+      "local_status": "ADMITTED_FULL140_FAKE_TEST",
+      "reference_pool": "official Real Test matches FFPP140",
+      "inference_generation_required": false,
+      "available_fake_videos": 140,
+      "real_reference_count": 140,
+      "real_model_smoke": "PASS_NATIVE_DETECTOR_AND_INTERN_2B_4B"
+    }
+  ],
+  "all_eight": [
+    "BlendFace",
+    "InSwapper",
+    "SimSwap",
+    "UniFace",
+    "MobileSwap",
+    "e4s",
+    "FaceDancer",
+    "FSGAN"
+  ],
+  "aliases": {
+    "InSwap": "InSwapper",
+    "inswap": "InSwapper",
+    "InSwapper": "InSwapper",
+    "MobSwap": "MobileSwap",
+    "MobileFaceSwap": "MobileSwap",
+    "MobileSwap": "MobileSwap",
+    "FaceDan": "FaceDancer",
+    "facedancer": "FaceDancer",
+    "FaceDancer": "FaceDancer"
+  }
+}

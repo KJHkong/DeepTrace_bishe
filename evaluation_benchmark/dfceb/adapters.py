@@ -7,6 +7,15 @@ from .io import bind
 def load_adapter(config):
  kind=config['kind']
  if kind=='torchscript':return TorchScriptAdapter(config)
+ if kind=='native_detector':
+  from .native_detector import NativeDetectorAdapter
+  return NativeDetectorAdapter(config)
+ if kind=='subprocess':
+  from .process_adapter import ProcessAdapter
+  return ProcessAdapter(config)
+ if kind=='intern_decision':
+  from .intern_decision import InternDecisionAdapter
+  return InternDecisionAdapter(config)
  if kind=='plugin':
   module,factory=config['factory'].split(':',1)
   return getattr(importlib.import_module(module),factory)(config)

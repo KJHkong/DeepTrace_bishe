@@ -139,3 +139,11 @@ CUDA_VISIBLE_DEVICES=0 python scripts/train_localization.py \
 ## 9. 公共分类Benchmark补充 · 1208
 
 DFCEB-v1.0-processed32已完成本地限定版本验收，公开代码/协议/模板已提交。它复用作者人脸帧、最多32帧，保留缺失；不是原视频端到端或完整Effort七库八方法复现。媒体和本机清单不随Git发布，个人服务器需要自行取得并生成SHA绑定。训练/生成素材、定位弱监督、分类训练、Val与最终Test用途见[总对照](docs/data_training_and_benchmark_handoff_1208.md)。若训练用了InSwap/BlendFace/SimSwap，对应DF40切片不能再称该模型的未见方法。
+
+## 10. DFCEB V1.1八方法与双模型接口 · 1209
+
+本轮公共分类评测入口为[evaluation_benchmark](evaluation_benchmark/README.md)，新协议位于`protocols/v1_1/`，旧v1三方法协议保持原版本。L1 FF++700，L2三跨库8651/8947可用，L3八方法2193/2240可用；L4只在公司本机用显式私有清单执行，具体业务数据/路径/模型实现/日志不迁移。八方法均完成真实链路Smoke，仍保留InSwapper22F、e4s25F和DFDC296缺失；不是完整无缺发布。
+
+普通Detector原始logits桥接、Intern-Decision2B/4B Base决策Token logits均接同一Runner；显式全局field，不能平均区域判决。真实LoRA权重和新Region-Decision改进结构尚需各自验收，不能用Base Smoke替代。本人训练数据仍需另行冻结；训练用过的Generator不能再称该任务分支未见。
+
+个人机需自行取得公开媒体、模型与原索引，用八方法Registry生成L1/L2/L3清单。运行显式指定对应`--layer`和`--protocol protocols/v1_1/...yaml`，不把旧四帧重算或默认v1协议混作新32帧版本。CUDA/Triton/编译器按个人硬件适配；旧3080Ti工具链不能当RTX5090兼容保证，目标5090仍未实机验证。

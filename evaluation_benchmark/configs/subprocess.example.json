@@ -1,0 +1,19 @@
+{
+  "kind": "subprocess",
+  "command": [
+    "/mnt/data/DRSF/envs/model/bin/python",
+    "-B",
+    "scripts/model_worker.py",
+    "--config",
+    "configs/classifier.local.json"
+  ],
+  "environment": {
+    "CUDA_VISIBLE_DEVICES": "0",
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1"
+  },
+  "stderr_path": "predictions/model_worker_new_run.log",
+  "startup_timeout": 600,
+  "request_timeout": 120,
+  "example_only": true
+}

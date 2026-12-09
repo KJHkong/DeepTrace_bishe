@@ -1,0 +1,21 @@
+{
+  "kind": "intern_decision",
+  "checkpoint": "/mnt/data/DRSF/weights/Intern-Decision-2B",
+  "official_repo": "/mnt/data/DRSF/external/Intern-Decision",
+  "inference_file": "/mnt/data/DRSF/external/Intern-Decision/src/inference/hf_backend.py",
+  "inference_sha256": "REPLACE_WITH_INSPECTED_OFFICIAL_BACKEND_SHA256",
+  "global_field": "authenticity",
+  "state": "Classify the single attached photograph using its visible evidence.",
+  "instructions": "Determine whether the depicted face is a real capture or contains AI face synthesis/manipulation. Compare visible evidence for both labels. Blur, compression, glare or pose alone do not establish manipulation. Choose the better-supported explanation without assuming class proportions.",
+  "criteria": {
+    "REAL": "Authentic photograph without deepfake face creation or manipulation.",
+    "FAKE": "Deepfake face synthesis, identity replacement or generative face editing."
+  },
+  "temperature": 1.0,
+  "device": "cpu",
+  "dtype": "bfloat16",
+  "max_length": 8192,
+  "attn_implementation": "sdpa",
+  "training_sources": "FILL_ACTUAL_LINEAGE",
+  "example_only": true
+}

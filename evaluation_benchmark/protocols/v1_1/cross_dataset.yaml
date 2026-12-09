@@ -1,0 +1,36 @@
+{
+  "version": "DFCEB-v1.1-processed32",
+  "status": "FROZEN_WITH_DECLARED_MISSING_MEDIA",
+  "positive_class": "FAKE",
+  "sampling": {
+    "maximum": 32,
+    "order": "numeric temporal frame ID",
+    "formula": "floor(i*(n-1)/(k-1));inclusive endpoints",
+    "short": "use all,never pad",
+    "identical_inputs_across_models": true
+  },
+  "aggregation": "strict mean of all selected frame p_FAKE;any failure=>INCOMPLETE",
+  "thresholds": [
+    "fixed0.5",
+    "independent bound calibration,never test-tuned"
+  ],
+  "bootstrap": {
+    "iterations": 2000,
+    "seed": 1209,
+    "unit": "original source/video group",
+    "cross_method": "joint shared group draw across methods; equal method macro,no pooled reference copies"
+  },
+  "unit": "video/author face sequence; images separately in L4",
+  "formal_model_performance": false,
+  "layer": "L2",
+  "datasets": [
+    "celebdf_v2",
+    "dfd_google_local_candidates",
+    "dfdc_labeled_test"
+  ],
+  "planned": 8947,
+  "available_v1": 8651,
+  "DFDC_missing": 296,
+  "DFD_missing_nominal_fake": 2,
+  "admitted_methods": null
+}

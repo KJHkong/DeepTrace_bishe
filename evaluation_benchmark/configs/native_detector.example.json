@@ -1,0 +1,13 @@
+{
+  "kind": "native_detector",
+  "factory": "your_trusted_native_module:make_backend",
+  "checkpoint": "/mnt/data/DRSF/weights/your_classifier.pth",
+  "checkpoint_sha256": "REPLACE_WITH_ACTUAL_SHA256",
+  "labels": [
+    "REAL",
+    "FAKE"
+  ],
+  "temperature": 1.0,
+  "probability_tolerance": 1e-05,
+  "example_only": true
+}

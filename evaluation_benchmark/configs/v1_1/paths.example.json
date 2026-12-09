@@ -1,0 +1,7 @@
+{
+  "ffpp": "/mnt/data/DRSF/datasets/FaceForensics++",
+  "cdf": "/mnt/data/DRSF/datasets/Celeb-DF-v2",
+  "dfdc": "/mnt/data/DRSF/datasets/DFDC/test",
+  "df40": "/mnt/data/DRSF/datasets/DF40-preprocessed/test",
+  "df40_added": "/mnt/data/DRSF/datasets/DF40-additional"
+}

@@ -1,4 +1,4 @@
-# 指标和阈值
+# 指标和阈值 · 1208
 
 FAKE正类，score越大越假。主统计单位video/作者序列；图像/静态图不与video混池。
 
@@ -12,3 +12,13 @@ FAKE正类，score越大越假。主统计单位video/作者序列；图像/静�
 - 跨库每库单独报告，固定声明库集合后非加权Macro；FF++控制不混入Effort跨库7库均值。DF40另报每方法，REAL复用不是额外独立视频，不把方法切片拼成大池扩大N。
 
 源码调用sklearn的[ROC-AUC/AP定义](https://scikit-learn.org/stable/modules/model_evaluation.html)，测试以可手算混淆矩阵、AUC和并列阈值验证。这里没有将任何离线Fixture或Smoke样本输出作为正式模型成绩。
+
+## V1.1 八方法Macro
+
+正式Cross-Method始终等权按方法求均值，不按某方法FAKE数量加权。`macro_auc`/`macro_ap`仅在全部预先声明的方法均有两类有效结果时定义；否则完整Macro为N/A，另列具名`available_method_macro_*`、缺失名单和每方法Coverage。
+
+Macro的bootstrap在原始来源group上联合抽样，一次抽到共享REAL来源时，其所有方法切片一起进入；不能对每个方法独立重采样再拼区间。统计代码不池化1120条REAL切片称1120个独立真实视频。源视频140、配对来源group70、逻辑切片1120分别记录。
+
+Intern-Decision的p_FAKE来自声明的全局决策位置候选logits，不是自然语言confidence；单个字段的REAL/FAKE映射与温度必须记录。改进模型没有可靠全局连续分数时AUC/AP不支持，不用区域均值补齐。
+
+真实Smoke的极少样本输出只验收链路，`purpose=SMOKE_ONLY`；即使生成metrics.json也不能发布成正式模型成绩。
